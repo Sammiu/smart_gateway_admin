@@ -1,0 +1,93 @@
+import React, {Suspense} from 'react';
+import {NavigateFunction, Outlet, useNavigate} from 'react-router-dom'
+import {
+  MenuUnfoldOutlined,
+  MenuFoldOutlined,
+  MailOutlined
+} from '@ant-design/icons'
+import styles from './App.module.css'
+import {Button, Layout, Menu, MenuProps} from 'antd'
+import {MenuInfo} from 'rc-menu/lib/interface'
+
+const {Header, Content, Sider} = Layout
+type MenuItem = Required<MenuProps>['items'][number];
+
+function getItem(
+  label: React.ReactNode,
+  key: React.Key,
+  icon?: React.ReactNode,
+  children?: MenuItem[],
+  type?: 'group',
+): MenuItem {
+  return {
+    key,
+    icon,
+    children,
+    label,
+    type,
+  } as MenuItem;
+}
+
+const items: MenuItem[] = [
+  getItem('系统管理', 'nav_1', <MailOutlined/>, [
+    getItem('数据备份', 'nav_1_1'),
+    getItem('网络设置', 'nav_1_2'),
+  ]),
+  getItem('产品管理', 'nav_2', <MailOutlined/>, [
+    getItem('品类管理', 'nav_2_1'),
+    getItem('服务管理', 'nav_2_2'),
+  ])
+];
+
+const mapOfUrl: Map<string, string> = new Map([
+  ['nav_1_1', '/data-backup'],
+  ['nav_1_2', '/network-setting'],
+  ['nav_2_1', '/category-management'],
+  ['nav_2_2', '/service-management'],
+])
+
+function App(): React.ReactElement {
+  const navigate: NavigateFunction = useNavigate();
+  const [collapsed, setCollapsed] = React.useState<boolean>(false)
+
+  function toggleCollapsed(): void {
+    setCollapsed(!collapsed)
+  }
+
+  function onMenuItemClick(info: MenuInfo): void {
+    if (mapOfUrl.has(info.key)) {
+      navigate(mapOfUrl.get(info.key) || '/');
+    }
+  }
+
+  return (
+    <Layout className={styles.app_container}>
+      <Header style={{height: 60, backgroundColor: '#001529'}}>
+        <Button type="primary" onClick={toggleCollapsed} style={{marginBottom: 26}}>
+          {collapsed ? <MenuUnfoldOutlined/> : <MenuFoldOutlined/>}
+        </Button>
+      </Header>
+      <Layout>
+        <Sider style={{width: 256}} collapsed={collapsed}>
+          <Menu
+            defaultSelectedKeys={['1']}
+            defaultOpenKeys={['sub1']}
+            mode="inline"
+            theme="dark"
+            items={items}
+            onClick={onMenuItemClick}
+          />
+        </Sider>
+        <Content>
+          <div className={styles.content_padding}>
+            <Suspense fallback={<h2>Loading..</h2>}>
+              <Outlet/>
+            </Suspense>
+          </div>
+        </Content>
+      </Layout>
+    </Layout>
+  )
+}
+
+export default App;
