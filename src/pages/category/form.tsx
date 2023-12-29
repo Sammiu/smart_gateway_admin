@@ -156,7 +156,7 @@ const CategoryFrom: React.FC<any> = () => {
   function onClickSave(): void {
     form.validateFields().then((values) => {
       const params: CategoryModel = {...values, services: categoryServices}
-
+      categoryId ? updateCategory(params) : submitCreateCategory(params)
     }).catch((info) => {
       console.log('Validate Failed:', info);
     })
@@ -230,11 +230,12 @@ const CategoryFrom: React.FC<any> = () => {
         <Row style={{marginTop: 15}}>
           <Button onClick={() => onClickAddAttr(pos)} icon={<PlusOutlined/>}>添加特性</Button>
         </Row>
-        {
-          item.attrs?.map((attr, index) => (
-            <div className={styles.el_card__list} key={attr.name}>
-              <Card className={styles.card_item} bodyStyle={cardBodyStyle} actions={[
-                <EditOutlined key="edit" style={iconStyle} onClick={() => handleEditAttr(index, pos, attr)}/>,
+        <div className={styles.el_card__list}>
+          {
+            item.attrs?.map((attr, index) => (
+              <Card className={styles.card_item} bodyStyle={cardBodyStyle} key={attr.name} actions={[
+                <EditOutlined key="edit" style={iconStyle}
+                              onClick={() => handleEditAttr(index, pos, attr)}/>,
                 <DeleteOutlined key="delete" style={iconStyle}
                                 onClick={() => showDeleteAttrConfirm(attr.label, item.attrs, index)}/>
               ]}>
@@ -253,9 +254,9 @@ const CategoryFrom: React.FC<any> = () => {
                   <Col span={12} className={styles.card_right__col}>最大值：{attr.maximum}</Col>
                 </Row>
               </Card>
-            </div>
-          ))
-        }
+            ))
+          }
+        </div>
       </div>
     ))
   }
@@ -291,7 +292,7 @@ const CategoryFrom: React.FC<any> = () => {
         </div>
         <div className={styles.form_group__box}>
           <div className={styles.form_group__title}>
-            <Row className={styles.margin_top__30} gutter={{xxl: 12}} align="middle">
+            <Row gutter={{xxl: 12}} align="middle">
               <Col sm={3}>
                 <span>二：基本信息</span>
               </Col>

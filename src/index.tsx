@@ -1,8 +1,8 @@
-import React from 'react';
-import ReactDOM from 'react-dom/client';
-import './index.module.css';
-import reportWebVitals from './reportWebVitals';
-
+import React from 'react'
+import ReactDOM from 'react-dom/client'
+import './index.module.css'
+import './common.css'
+import reportWebVitals from './reportWebVitals'
 import {RouterProvider} from 'react-router-dom'
 import router from './router'
 import {ConfigProvider} from 'antd'

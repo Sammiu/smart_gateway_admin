@@ -3,3 +3,11 @@ const _toString = Object.prototype.toString
 export function isObject(objToCheck: any): boolean {
   return objToCheck && _toString.call(objToCheck) === '[Object Object]'
 }
+
+export function isNonEmptyArray(arr: any): boolean {
+  return Array.isArray(arr) && arr.length > 0
+}
+
+export function isNullOrEmptyArray(arr: any): boolean {
+  return !arr || (Array.isArray(arr) && arr.length === 0)
+}

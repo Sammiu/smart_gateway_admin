@@ -9,6 +9,7 @@ import ServiceManagement from '@pages/service'
 import Error from '@pages/error'
 
 const CategoryForm: React.LazyExoticComponent<any> = lazy(() => import('pages/category/form'))
+const SpaceManagement: React.LazyExoticComponent<any> = lazy(() => import('pages/space'))
 
 const router: RemixRouter = createBrowserRouter([
   {
@@ -39,7 +40,11 @@ const router: RemixRouter = createBrowserRouter([
       {
         path: '/data-backup',
         element: <DataBackup/>
-      }
+      },
+      {
+        path: '/space-management',
+        element: <SpaceManagement/>
+      },
     ]
   }
 ])

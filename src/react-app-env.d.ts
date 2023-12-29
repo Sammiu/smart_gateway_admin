@@ -7,6 +7,7 @@ declare module "*.module.less" {
 
 declare type StringOrNull = string | null
 declare type ArrayOrNull<T> = T[] | null
+declare type ArrayOrUndefined<T> = T[] | undefined
 
 declare interface ApiResponse {
   success: boolean
@@ -40,3 +41,12 @@ declare interface CategoryServiceModel {
   attrs: ArrayOrNull<AttrModel>
 }
 
+declare interface SpaceModel {
+  children: ArrayOrNull<SpaceModel>;
+  id: number
+  parentId: number
+  name: string
+  level: number
+  description: StringOrNull
+  createDateTime?: string
+}

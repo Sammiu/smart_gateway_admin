@@ -1,4 +1,5 @@
 import {get, post, put, deleteResource} from '@utils/request'
+import * as dgram from "dgram";
 
 export function getCategoryData(): Promise<ApiResponse> {
   return get('/api/category/list')
@@ -8,7 +9,7 @@ export function getCategoryById(id: number): Promise<ApiResponse> {
   return get(`/api/category/${id}`)
 }
 
-export function createCategory(params: any): Promise<ApiResponse> {
+export function createCategory(params: CategoryModel): Promise<ApiResponse> {
   return post('/api/category/create', params)
 }
 
