@@ -27,6 +27,7 @@ declare interface AttrModel {
 
 declare interface CategoryModel {
   id?: number
+  type: number
   name: string
   description: StringOrNull
   createDateTime?: string
@@ -41,6 +42,20 @@ declare interface CategoryServiceModel {
   attrs: ArrayOrNull<AttrModel>
 }
 
+declare interface DeviceModel {
+  id: number
+  categoryId: number
+  spaceId: number
+  remoteId: string
+  name: string
+  mac: string
+  protocol: number
+  serialNumber: string
+  sort: number
+  description: string
+  createDateTime: string
+}
+
 declare interface SpaceModel {
   children: ArrayOrNull<SpaceModel>;
   id: number
@@ -49,4 +64,9 @@ declare interface SpaceModel {
   level: number
   description: StringOrNull
   createDateTime?: string
+}
+
+declare interface Option {
+  text: string | undefined
+  value: number
 }

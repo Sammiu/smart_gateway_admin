@@ -21,10 +21,7 @@ function handleNetworkError(reject: Function, reason: any, handleError: boolean)
  * @return {Promise} 返回promise 对象
  **/
 function processRequest(httpRequest: AxiosPromise, handleError: boolean = false): Promise<ApiResponse> {
-  return new Promise((resolve, reject) =>
-    httpRequest
-      .then(
-        (response) => {
+  return new Promise((resolve, reject) => httpRequest.then((response) => {
           const item: any = response.data
           if (response.status === 200) {
             if (item.success) {
@@ -35,9 +32,7 @@ function processRequest(httpRequest: AxiosPromise, handleError: boolean = false)
           } else {
             handleNetworkError(reject, new Error('网络访问异常'), handleError)
           }
-        },
-        (reason) => handleNetworkError(reject, reason, handleError)
-      )
+        }, (reason) => handleNetworkError(reject, reason, handleError))
       .catch((e) => handleNetworkError(reject, e, handleError))
   )
 }
