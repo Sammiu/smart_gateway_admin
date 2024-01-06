@@ -1,6 +1,6 @@
 import React, {useEffect, useState} from 'react'
 import styles from './form.module.less'
-import {Breadcrumb, Button, Card, Col, Divider, Form, Input, Modal, Row, Spin} from 'antd'
+import {Breadcrumb, Button, Card, Col, Divider, Form, Input, Modal, Row, Select, Spin} from 'antd'
 import {
   LeftOutlined,
   EditOutlined,
@@ -13,6 +13,7 @@ import ServiceForm, {EditIntent} from './serviceForm'
 import AttrForm, {AttrIntent} from './attrForm'
 import {NavigateFunction, useNavigate, useParams} from 'react-router-dom'
 import {createCategory, getCategoryById, updateCategory} from '@api/category'
+import {DEVICE_TYPES} from '@utils/constants'
 
 const mapOfPermission: { [key: string]: string } = {1: '读取', 2: '写入', 3: '读取/写入'}
 const style: React.CSSProperties = {
@@ -156,7 +157,7 @@ const CategoryFrom: React.FC<any> = () => {
   function onClickSave(): void {
     form.validateFields().then((values) => {
       const params: CategoryModel = {...values, services: categoryServices}
-      categoryId ? updateCategory(params) : submitCreateCategory(params)
+      categoryId ? submitUpdateCategory(params) : submitCreateCategory(params)
     }).catch((info) => {
       console.log('Validate Failed:', info);
     })
@@ -192,8 +193,9 @@ const CategoryFrom: React.FC<any> = () => {
   useEffect(() => {
     if (categoryId) {
       getCategoryById(categoryId).then(res => {
-        const {name, description, services} = res.data
+        const {name,type, description, services} = res.data
         form.setFieldValue('name', name)
+        form.setFieldValue('type', type)
         form.setFieldValue('description', description)
         updateCategoryServices(services)
       }).finally(() => {
@@ -212,7 +214,7 @@ const CategoryFrom: React.FC<any> = () => {
                 <span className={styles.card_body__title}>服务名称：{item.name}</span>
               </Col>
               <Col offset={1}>
-                <span className={styles.card_body__title}>键：{item.name}</span>
+                <span className={styles.card_body__title}>键：{item.value}</span>
               </Col>
               <Col offset={1}>
                 <span className={styles.card_body__title}>权限：{mapOfPermission[item.permission]}</span>
@@ -270,7 +272,7 @@ const CategoryFrom: React.FC<any> = () => {
           {title: '新增品类'},
         ]}/>
       </div>
-      <Row justify={'space-between'} className={styles.form_group__box}>
+      <Row justify={'space-between'} className="form_group__box">
 
         <Button style={{marginLeft: 30}} icon={<LeftOutlined/>} type="text" onClick={onClickBack}>
           返回列表
@@ -278,19 +280,24 @@ const CategoryFrom: React.FC<any> = () => {
         <Button style={{marginRight: 50}} type="primary" onClick={onClickSave}>保存</Button>
       </Row>
       <Form form={form} labelCol={labelCol} wrapperCol={wrapperCol} initialValues={{description: null}}>
-        <div className={styles.form_group__box} style={{paddingBottom: 0}}>
+        <div className="form_group__box" style={{paddingBottom: 0}}>
           <div className={styles.form_group__title}>一：基本信息</div>
-          <Form.Item className={styles.margin_top__30}
-                     label="品类名称"
-                     name="name"
-                     rules={[{required: true, message: '清输入品类名称'}]}>
+          <Form.Item className="margin_top__30" label="品类名称" name="name"
+                     rules={[{required: true, message: '请输入品类名称'}]}>
             <Input/>
           </Form.Item>
-          <Form.Item className={styles.margin_top__30} label="说明" name="description">
+          <Form.Item className="margin_top__30" label="设备类型" name="type"
+                     rules={[{required: true, message: '请选择设备类型'}]}>
+            <Select>
+              {DEVICE_TYPES.map(item => (
+                <Select.Option value={item.value} key={item.value}>{item.text}</Select.Option>))}
+            </Select>
+          </Form.Item>
+          <Form.Item className="margin_top__30" label="描述" name="description">
             <Input.TextArea rows={2}/>
           </Form.Item>
         </div>
-        <div className={styles.form_group__box}>
+        <div className="form_group__box">
           <div className={styles.form_group__title}>
             <Row gutter={{xxl: 12}} align="middle">
               <Col sm={3}>
