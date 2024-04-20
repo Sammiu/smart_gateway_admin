@@ -33,3 +33,22 @@ export const DEVICE_TYPES: Option[] = [
   {text: mapOfDeviceTypeName.get(DEVICE_TELEVISION), value: DEVICE_TELEVISION},
   {text: mapOfDeviceTypeName.get(DEVICE_SET_TOP_BOX), value: DEVICE_SET_TOP_BOX}
 ]
+
+export const NODE_TYPES: Option[] = [
+  {text: '设备', value: 1},
+  {text: '网关', value: 2}
+]
+
+export const DATA_TYPES: Option[] = [
+  {text: 'int32 (整数型)', value: 'int'},
+  {text: 'float (浮点型)', value: 'float'},
+  {text: 'double (双精度型)', value: 'double'},
+  {text: 'enum (枚举型)', value: 'enum'},
+  {text: 'bool (布尔型)', value: 'bool'}
+]
+
+export const UNIT_TYPES: Option[] = [
+  {text: '%/百分比', value: '%'},
+  {text: '°c/摄氏度', value: '°c'},
+  {text: 'K/开尔文', value: 'K'},
+]

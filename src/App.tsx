@@ -34,18 +34,20 @@ const items: MenuItem[] = [
     getItem('网络设置', 'nav_1_2'),
   ]),
   getItem('产品管理', 'nav_2', <MailOutlined/>, [
-    getItem('品类管理', 'nav_2_1'),
-    getItem('空间管理', 'nav_2_2'),
-    getItem('设备管理', 'nav_2_3'),
+    getItem('产品', 'nav_2_1'),
+    getItem('分类', 'nav_2_2'),
+    getItem('空间', 'nav_2_3'),
+    getItem('设备', 'nav_2_4'),
   ])
 ];
 
 const mapOfUrl: Map<string, string> = new Map([
   ['nav_1_1', '/data-backup'],
   ['nav_1_2', '/network-setting'],
-  ['nav_2_1', '/category-management'],
-  ['nav_2_2', '/space-management'],
-  ['nav_2_3', '/device-management']
+  ['nav_2_1', '/product'],
+  ['nav_2_2', '/category'],
+  ['nav_2_3', '/space'],
+  ['nav_2_4', '/device']
 ])
 
 function App(): React.ReactElement {

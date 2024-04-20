@@ -1,5 +1,4 @@
 import {get, post, put, deleteResource} from '@utils/request'
-import * as dgram from "dgram";
 
 export function getCategoryData(): Promise<ApiResponse> {
   return get('/api/category/list')

@@ -27,19 +27,10 @@ declare interface AttrModel {
 
 declare interface CategoryModel {
   id?: number
-  type: number
+  key: string
   name: string
   description: StringOrNull
   createDateTime?: string
-}
-
-declare interface CategoryServiceModel {
-  id?: number
-  name: string
-  value: string
-  permission: number
-  description: StringOrNull
-  attrs: ArrayOrNull<AttrModel>
 }
 
 declare interface DeviceModel {
@@ -56,6 +47,30 @@ declare interface DeviceModel {
   createDateTime: string
 }
 
+declare interface FeatureDefModel {
+  id?: number
+  productId?: number
+  name: string
+  identifier: string
+  dataType: string | number
+  dataTypeName: string | undefined
+  dataSpecs: any
+  dataSpecsList: ArrayOrNull<any>
+  rwFlag: string
+  description: StringOrNull
+  createDateTime?: string
+}
+
+declare interface ProductModel {
+  id?: number
+  type: number
+  name: string
+  nodeType: number
+  key?: string
+  description: StringOrNull
+  createDateTime?: string
+}
+
 declare interface SpaceModel {
   children: ArrayOrNull<SpaceModel>;
   id: number
@@ -68,5 +83,5 @@ declare interface SpaceModel {
 
 declare interface Option {
   text: string | undefined
-  value: number
+  value: number | string
 }

@@ -11,7 +11,10 @@ import {isObject} from '@utils/index'
  * @return {void}
  **/
 function handleNetworkError(reject: Function, reason: any, handleError: boolean): void {
-  reject && reject(reason)
+  try {
+    reject && reject(reason)
+  } catch (ex) {
+  }
 }
 
 /**
@@ -22,17 +25,17 @@ function handleNetworkError(reject: Function, reason: any, handleError: boolean)
  **/
 function processRequest(httpRequest: AxiosPromise, handleError: boolean = false): Promise<ApiResponse> {
   return new Promise((resolve, reject) => httpRequest.then((response) => {
-          const item: any = response.data
-          if (response.status === 200) {
-            if (item.success) {
-              resolve(item)
-            } else {
-              handleNetworkError(reject, {code: item.code, message: item.message}, handleError)
-            }
-          } else {
-            handleNetworkError(reject, new Error('网络访问异常'), handleError)
-          }
-        }, (reason) => handleNetworkError(reject, reason, handleError))
+      const item: any = response.data
+      if (response.status === 200) {
+        if (item.success) {
+          resolve(item)
+        } else {
+          handleNetworkError(reject, {code: item.code, message: item.message}, handleError)
+        }
+      } else {
+        handleNetworkError(reject, new Error('网络访问异常'), handleError)
+      }
+    }, (reason) => handleNetworkError(reject, reason, handleError))
       .catch((e) => handleNetworkError(reject, e, handleError))
   )
 }
