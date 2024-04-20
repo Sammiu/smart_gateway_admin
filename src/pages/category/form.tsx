@@ -27,7 +27,7 @@ const CategoryFrom: React.FC<any> = () => {
   }
 
   function submitUpdateCategory(params: CategoryModel): void {
-    params.id = categoryId
+    params.id = parseInt(categoryId)
     updateCategory(params).then(res => {
       navigate(-1)
     }).finally(() => {
@@ -41,6 +41,14 @@ const CategoryFrom: React.FC<any> = () => {
     }).catch((info) => {
       console.log('Validate Failed:', info);
     })
+  }
+
+  function validateName(_: any, value: string): Promise<any> {
+    const regex: RegExp = /^[\u4e00-\u9fa5\w]{2,25}$/
+    if (regex.test(value)) {
+      return Promise.resolve()
+    }
+    return Promise.reject('名称长度为2~32个字符，可包含中文汉字、英文字母、数字和下划线')
   }
 
   useEffect(() => {
@@ -77,15 +85,15 @@ const CategoryFrom: React.FC<any> = () => {
         <div className="form_group__box" style={{paddingBottom: 0}}>
           <div className={styles.form_group__title}>一：基本信息</div>
           <Form.Item className="margin_top__30" label="分类名称" name="name"
-                     rules={[{required: true, message: '请输入分类名称'}]}>
-            <Input/>
+                     rules={[{validator: validateName}]} required={true}>
+            <Input autoComplete="off"/>
           </Form.Item>
           <Form.Item className="margin_top__30" label="分类标识" name="key"
                      rules={[{required: true, message: '请输入分类标识'}]}>
-            <Input/>
+            <Input  autoComplete="off"/>
           </Form.Item>
           <Form.Item className="margin_top__30" label="描述" name="description">
-            <Input.TextArea rows={2}/>
+            <Input.TextArea  autoComplete="off" rows={2}/>
           </Form.Item>
           <Form.Item wrapperCol={{offset: 3, span: 16}}>
             <Button style={{display: disabled ? 'none' : '', marginRight: 50}} type="primary"

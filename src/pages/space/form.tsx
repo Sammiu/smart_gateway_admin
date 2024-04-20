@@ -61,8 +61,12 @@ const SpaceForm: React.FunctionComponent<SpaceFormProps> = (props) => {
     return props.spaces.find((item: Partial<SpaceModel>) => item.id === props.extra?.parentId)?.id
   }
 
-  function requiredRules(message: string): any[] {
-    return [{required: true, message}]
+  function validateName(_: any, value: string): Promise<any> {
+    const regex: RegExp = /^[\u4e00-\u9fa5\w]{2,25}$/
+    if (regex.test(value)) {
+      return Promise.resolve()
+    }
+    return Promise.reject('名称长度为2~32个字符，可包含中文汉字、英文字母、数字和下划线')
   }
 
   return (
@@ -73,8 +77,9 @@ const SpaceForm: React.FunctionComponent<SpaceFormProps> = (props) => {
            onOk={handleOk}
            confirmLoading={loading}>
       <Form form={form} layout="vertical" name="form_in_modal">
-        <Form.Item name="name" label="名称" rules={requiredRules('请输入名称！')} initialValue={props.extra?.name}>
-          <Input type="text" maxLength={20}/>
+        <Form.Item name="name" label="名称" rules={[{validator: validateName}]} required={true}
+                   initialValue={props.extra?.name}>
+          <Input  autoComplete="off" type="text"/>
         </Form.Item>
         <Form.Item name="parentId" label="上一级" initialValue={getInitialValueOfTreeSelect()}>
           <TreeSelect
@@ -85,7 +90,7 @@ const SpaceForm: React.FunctionComponent<SpaceFormProps> = (props) => {
           />
         </Form.Item>
         <Form.Item name="description" label="描述" initialValue={props.extra?.description}>
-          <Input.TextArea rows={2} maxLength={50}/>
+          <Input.TextArea  autoComplete="off" rows={2} maxLength={50}/>
         </Form.Item>
       </Form>
     </Modal>

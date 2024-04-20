@@ -87,6 +87,14 @@ const FeatureDefForm: React.FunctionComponent<FeatureDefFormProps> = props => {
     setDataType(value)
   }
 
+  function validateName(_: any, value: string): Promise<any> {
+    const regex: RegExp = /^[\u4e00-\u9fa5\w]{2,25}$/
+    if (regex.test(value)) {
+      return Promise.resolve()
+    }
+    return Promise.reject('名称长度为2~32个字符，可包含中文汉字、英文字母、数字和下划线')
+  }
+
   useEffect(() => {
     if (!props.isAdd) {
       getFeatureById(props.id).then(res => {
@@ -98,6 +106,7 @@ const FeatureDefForm: React.FunctionComponent<FeatureDefFormProps> = props => {
         form.setFieldValue('dataSpecsList', item.dataSpecsList)
         form.setFieldValue('rwFlag', item.rwFlag)
         form.setFieldValue('description', item.description)
+        setDataType(item.dataType)
         setSpinning(false)
       }, () => {
         setSpinning(false)
@@ -131,9 +140,9 @@ const FeatureDefForm: React.FunctionComponent<FeatureDefFormProps> = props => {
            confirmLoading={loading}>
       <Spin spinning={spinning}>
         <Form form={form} disabled={props.readonly} layout="vertical" name="form_in_modal">
-          <Form.Item name="name" label="功能名称" rules={requiredRules('请输入功能名称')}
+          <Form.Item name="name" label="功能名称" rules={[{validator: validateName}]} required={true}
                      initialValue={item?.name}>
-            <Input autoComplete="off" type="text" maxLength={20} placeholder="请输入你的功能名称"/>
+            <Input autoComplete="off" type="text" placeholder="请输入你的功能名称"/>
           </Form.Item>
           <Form.Item name="identifier" label="标识符" rules={requiredRules('请输入标识符')}
                      initialValue={item?.identifier}>

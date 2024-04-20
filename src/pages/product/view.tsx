@@ -1,5 +1,5 @@
-import React, {useState} from 'react'
-import {} from '@api/product'
+import React, {useEffect, useState} from 'react'
+import {getDeviceCount} from '@api/device'
 import {Breadcrumb, Button, Row, Spin, Tabs} from 'antd'
 import {LeftOutlined} from '@ant-design/icons'
 import {NavigateFunction, useNavigate, useParams} from 'react-router-dom'
@@ -9,11 +9,18 @@ import FeatureDefinition from './feat_def'
 export default function ProductView(): React.ReactElement {
   const {productId, name}: any = useParams()
   const navigate: NavigateFunction = useNavigate()
+  const [deviceCount, setDeviceCount] = useState<number>(0)
   const [loading, setLoading] = useState<boolean>(false)
 
   function onClickBack(): void {
     navigate(-1)
   }
+
+  useEffect(() => {
+    getDeviceCount(productId).then(res => {
+      console.log(res)
+    })
+  }, []);
 
   return (
     <Spin spinning={loading}>
@@ -37,7 +44,7 @@ export default function ProductView(): React.ReactElement {
           </div>
           <div className={style.view_item__row}>
             <label className={style.label}>设备数</label>
-            <span>11</span>
+            <span>{deviceCount}</span>
           </div>
         </div>
         <Tabs

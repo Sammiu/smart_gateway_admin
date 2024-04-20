@@ -116,7 +116,7 @@ const FeatureDefinition: React.FC<any> = props => {
         <Button type="primary" icon={<PlusOutlined/>} onClick={handleAdd}>添加</Button>
       </div>
       <Table bordered dataSource={dataSource} pagination={false} loading={loading} rowKey={'id'}>
-        <Table.Column dataIndex="id" key="id" title="功能类别" align="center"/>
+        {/*<Table.Column dataIndex="id" key="id" title="功能类别" align="center"/>*/}
         <Table.Column dataIndex="name" key="name" title="功能名称" align="center"/>
         <Table.Column dataIndex="identifier" key="identifier" title="标识符" align="center"/>
         <Table.Column dataIndex="dataTypeName" key="dataTypeName" title="数据定义" align="center"/>

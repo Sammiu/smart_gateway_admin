@@ -8,6 +8,10 @@ export function getDeviceById(id: number): Promise<ApiResponse> {
   return get(`/api/device/${id}`)
 }
 
+export function getDeviceCount(productId: number): Promise<ApiResponse> {
+  return get(`/api/device/count/${productId}`)
+}
+
 export function createDevice(params: DeviceModel): Promise<ApiResponse> {
   return post('/api/device/create', params)
 }

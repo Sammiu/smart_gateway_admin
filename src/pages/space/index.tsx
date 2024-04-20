@@ -17,6 +17,7 @@ const SpaceManagement: React.FC<any> = () => {
   function handleAdd(): void {
     setAdd(true)
     setOpen(true)
+    setEditItem(undefined)
   }
 
   function loadSpaces(): void {
@@ -72,7 +73,6 @@ const SpaceManagement: React.FC<any> = () => {
   }
 
   function handleEdit(item: any): void {
-    console.log(item)
     setAdd(false)
     setOpen(true)
     setEditItem(item)

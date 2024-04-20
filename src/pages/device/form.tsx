@@ -2,13 +2,13 @@ import React, {useEffect, useState} from 'react'
 import {Breadcrumb, Button, Form, Input, Row, Select, Spin, message} from 'antd'
 import {LeftOutlined} from '@ant-design/icons'
 import {useNavigate, useParams} from 'react-router-dom'
-import {getCategoryData} from '@api/category'
+import {getProductData} from '@api/product'
 import {getSpaceData} from '@api/space'
 import {createDevice, getDeviceById, updateDevice} from '@api/device'
 import {isValidMacAddress} from '@base/utils'
 import {PROTOCOLS} from '@utils/constants'
 
-type BasicData = { categories: ArrayOrNull<CategoryModel>, spaces: ArrayOrNull<SpaceModel> } | null
+type BasicData = { products: ArrayOrNull<ProductModel>, spaces: ArrayOrNull<SpaceModel> } | null
 
 const labelCol = {xs: 24, md: 4, lg: 4, xl: 3, xxl: 2}
 const wrapperCol = {xs: 24, md: 4, lg: 4, xl: 6, xxl: 4}
@@ -24,17 +24,17 @@ const DeviceForm: React.FC<any> = props => {
   const [loading, setLoading] = useState<boolean>(true)
 
   function onClickBack(): void {
-    navigate('/device-management')
+    navigate('/device')
   }
 
   function loadBasicData(): void {
     const isEdit: boolean = !!id
-    const requestTasks = [getCategoryData(), getSpaceData()]
+    const requestTasks = [getProductData(), getSpaceData()]
     if (isEdit) {
       requestTasks.push(getDeviceById(id))
     }
     Promise.all(requestTasks).then((resArr) => {
-      setBasicData({categories: resArr[0].data, spaces: resArr[1].data})
+      setBasicData({products: resArr[0].data, spaces: resArr[1].data})
       if (isEdit) {
         setInitialValues(resArr[2].data)
       }
@@ -55,7 +55,7 @@ const DeviceForm: React.FC<any> = props => {
   }
 
   function submitUpdateDevice(values: DeviceModel): Promise<ApiResponse> {
-    values.id = id
+    values.id = parseInt(id)
     return updateDevice(values)
   }
 
@@ -68,7 +68,15 @@ const DeviceForm: React.FC<any> = props => {
     })
   }
 
-  function validateMacAddress(value: string): any {
+  function validateName(_: any, value: string): Promise<any> {
+    const regex: RegExp = /^[\u4e00-\u9fa5\w]{2,25}$/
+    if (regex.test(value)) {
+      return Promise.resolve()
+    }
+    return Promise.reject('名称长度为2~32个字符，可包含中文汉字、英文字母、数字和下划线')
+  }
+
+  function validateMacAddress(_: any, value: string): any {
     if (value) {
       const valid: boolean = isValidMacAddress(value)
       return valid ? Promise.resolve() : Promise.reject(new Error('请输入正确的mac地址'))
@@ -87,7 +95,7 @@ const DeviceForm: React.FC<any> = props => {
       <div>
         <Breadcrumb style={{marginBottom: 30, marginLeft: 20}} separator=">" items={[
           {title: '产品管理',},
-          {title: '设备管理'},
+          {title: '设备'},
           {title: '新增设备'},
         ]}/>
       </div>
@@ -100,19 +108,20 @@ const DeviceForm: React.FC<any> = props => {
         <Form form={form} labelCol={labelCol} wrapperCol={wrapperCol} initialValues={initialValues}>
           <Form.Item label="设备名称"
                      name="name"
-                     rules={[{required: true, message: '请输入设备名称'}]}>
-            <Input maxLength={20}/>
+                     required={true}
+                     rules={[{validator: validateName}]}>
+            <Input autoComplete="off"/>
           </Form.Item>
           <Form.Item className="margin_top__30" label="所属空间" name="spaceId">
-            <Select>
+            <Select allowClear={true}>
               {basicData?.spaces?.map(item => (
                 <Select.Option value={item.id} key={item.id}>{item.name}</Select.Option>))}
             </Select>
           </Form.Item>
-          <Form.Item className="margin_top__30" label="品类" name="categoryId"
-                     rules={[{required: true, message: '请选择品类'}]}>
+          <Form.Item className="margin_top__30" label="产品" name="productId"
+                     rules={[{required: true, message: '请选择产品'}]}>
             <Select>
-              {basicData?.categories?.map(item => (
+              {basicData?.products?.map(item => (
                 <Select.Option value={item.id} key={item.id}>{item.name}</Select.Option>))}
             </Select>
           </Form.Item>
@@ -123,20 +132,14 @@ const DeviceForm: React.FC<any> = props => {
             </Select>
           </Form.Item>
           <Form.Item className="margin_top__30" label="mac地址" name="mac"
-                     rules={[
-                       ({getFieldValue}) => ({
-                         validator(_, value) {
-                           return validateMacAddress(value)
-                         }
-                       })
-                     ]}>
-            <Input maxLength={25}/>
+                     rules={[{validator: validateMacAddress}]}>
+            <Input maxLength={25} autoComplete="off"/>
           </Form.Item>
           <Form.Item className="margin_top__30" label="系列号" name="serialNumber">
-            <Input/>
+            <Input autoComplete="off"/>
           </Form.Item>
           <Form.Item className="margin_top__30" label="描述" name="description">
-            <Input.TextArea maxLength={50} rows={2}/>
+            <Input.TextArea maxLength={50} rows={2} autoComplete="off"/>
           </Form.Item>
           <Form.Item className={'text-right'}>
             <Button loading={saving} style={{marginRight: 50}} type="primary" onClick={onClickSave}>保存</Button>

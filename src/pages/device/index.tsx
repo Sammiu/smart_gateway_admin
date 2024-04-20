@@ -43,7 +43,7 @@ const SpaceManagement: React.FC<any> = () => {
     <div>
       <Breadcrumb style={{marginBottom: 30, marginLeft: 20}} separator=">" items={[
         {title: '产品管理'},
-        {title: '设备管理'}
+        {title: '设备'}
       ]}/>
       <div className="card_body">
         <div style={{textAlign: 'right', margin: 10}}>
@@ -52,9 +52,9 @@ const SpaceManagement: React.FC<any> = () => {
         <Table bordered dataSource={dataSource} pagination={false} loading={loading} rowKey={'id'}>
           <Table.Column dataIndex="id" key="id" title="ID" align="center"/>
           <Table.Column dataIndex="name" key="name" title="设备名称" align="center"/>
-          <Table.Column dataIndex="cName" key="cName" title="品类名称" align="center"/>
-          <Table.Column dataIndex="pName" key="pName" title="协议" align="center"/>
-          <Table.Column dataIndex="mac" key="mac" title="mac地址" align="center"/>
+          <Table.Column dataIndex="spaceName" key="spaceName" title="空间" align="center"/>
+          <Table.Column dataIndex="productName" key="productName" title="产品" align="center"/>
+          <Table.Column dataIndex="protocolName" key="protocolName" title="协议" align="center"/>
           <Table.Column dataIndex="createDateTime" key="createDateTime" title="创建时间" align="center"/>
           <Table.Column key="operate" title="操作" align="center" render={(_, record: SpaceModel) => (
             <Space size={'middle'}>
