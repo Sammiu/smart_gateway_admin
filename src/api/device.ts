@@ -4,7 +4,7 @@ export function getDeviceData(): Promise<ApiResponse> {
   return get('/api/device/list')
 }
 
-export function getDeviceById(id: number): Promise<ApiResponse> {
+export function getDeviceById(id: unknown): Promise<ApiResponse> {
   return get(`/api/device/${id}`)
 }
 

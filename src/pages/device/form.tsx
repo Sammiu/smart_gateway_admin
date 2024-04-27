@@ -84,11 +84,11 @@ const DeviceForm: React.FC<any> = props => {
     return Promise.resolve()
   }
 
-  useEffect(loadBasicData, [])
+  useEffect(loadBasicData, [id, messageApi])
 
   useEffect(() => {
     form.resetFields()
-  }, [initialValues]);
+  }, [form, initialValues]);
 
   return (
     <Spin spinning={loading}>
