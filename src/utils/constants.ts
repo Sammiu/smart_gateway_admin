@@ -52,3 +52,23 @@ export const UNIT_TYPES: Option[] = [
   {text: '°c/摄氏度', value: '°c'},
   {text: 'K/开尔文', value: 'K'},
 ]
+
+export const MODE_NAME_MAP: { [key: string]: string } = {
+  cooling: '制冷',
+  dehumidify: '除湿',
+  fan: '通风',
+  auto: '自动',
+  hot: '制热'
+}
+
+export const FAN_SPEED_NAME_MAP: { [key: string]: string } = {
+  auto: '自动',
+  low: '低风',
+  middle: '中风',
+  high: '高风'
+}
+
+window.POWER_SWITCH = 'switch'
+window.TARGET_TEMPERATURE = 'targetTemperature'
+window.MODE = 'mode'
+window.FAN_SPEED = 'fanSpeed'

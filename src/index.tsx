@@ -8,6 +8,8 @@ import router from './router'
 import {ConfigProvider} from 'antd'
 import zh_CN from 'antd/locale/zh_CN'
 
+import '@utils/constants'
+
 const root = ReactDOM.createRoot(
   document.getElementById('root') as HTMLElement
 );

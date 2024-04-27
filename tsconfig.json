@@ -12,6 +12,7 @@
       "@pages/*": ["./pages/*"],
       "@api/*": ["./api/*"],
       "@utils/*": ["./utils/*"],
+      "@hooks/*": ["./hooks/*"],
       "@base/*": ["./*"]
     },
     "allowJs": true,

@@ -62,7 +62,7 @@ const CategoryFrom: React.FC<any> = () => {
         setLoading(false)
       })
     }
-  }, []);
+  }, [categoryId, form]);
 
   return (
     <Spin spinning={loading}>
@@ -90,10 +90,10 @@ const CategoryFrom: React.FC<any> = () => {
           </Form.Item>
           <Form.Item className="margin_top__30" label="分类标识" name="key"
                      rules={[{required: true, message: '请输入分类标识'}]}>
-            <Input  autoComplete="off"/>
+            <Input autoComplete="off"/>
           </Form.Item>
           <Form.Item className="margin_top__30" label="描述" name="description">
-            <Input.TextArea  autoComplete="off" rows={2}/>
+            <Input.TextArea autoComplete="off" rows={2}/>
           </Form.Item>
           <Form.Item wrapperCol={{offset: 3, span: 16}}>
             <Button style={{display: disabled ? 'none' : '', marginRight: 50}} type="primary"

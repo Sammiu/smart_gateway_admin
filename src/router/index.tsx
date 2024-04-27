@@ -3,17 +3,21 @@ import {createBrowserRouter} from 'react-router-dom'
 import {Router as RemixRouter} from '@remix-run/router/dist/router'
 import App from "../App";
 import Home from '@pages/home'
-import Category from '@pages/category'
-import DataBackup from '@pages/data-backup'
-import Product from '@pages/product'
-import ProductView from '@pages/product/view'
-import ServiceManagement from '@pages/service'
 import Error from '@pages/error'
 
-const CategoryForm: React.LazyExoticComponent<any> = lazy(() => import('pages/category/form'))
-const SpaceManagement: React.LazyExoticComponent<any> = lazy(() => import('pages/space'))
+
+const Category: React.LazyExoticComponent<any> = lazy(() => import( '@pages/category'))
+const DataBackup: React.LazyExoticComponent<any> = lazy(() => import( '@pages/data-backup'))
+const Product: React.LazyExoticComponent<any> = lazy(() => import( '@pages/product'))
+const ProductView: React.LazyExoticComponent<any> = lazy(() => import( '@pages/product/view'))
+const ServiceManagement: React.LazyExoticComponent<any> = lazy(() => import( '@pages/service'))
+const CategoryForm: React.LazyExoticComponent<any> = lazy(() => import('@pages/category/form'))
+const SpaceManagement: React.LazyExoticComponent<any> = lazy(() => import('@pages/space'))
 const DeviceManagement: React.LazyExoticComponent<any> = lazy(() => import('@pages/device'))
 const DeviceForm: React.LazyExoticComponent<any> = lazy(() => import('pages/device/form'))
+const Infrared: React.LazyExoticComponent<any> = lazy(() => import('pages/infrared'))
+const ViewInfrared: React.LazyExoticComponent<any> = lazy(() => import('pages/infrared/view'))
+const CommandForm: React.LazyExoticComponent<any> = lazy(() => import('pages/infrared/commandForm'))
 
 const router: RemixRouter = createBrowserRouter([
   {
@@ -33,7 +37,10 @@ const router: RemixRouter = createBrowserRouter([
       {path: '/device/edit/:id', element: <DeviceForm/>},
       {path: '/product', element: <Product/>},
       {path: '/product/view/:name/:productId', element: <ProductView/>},
-      {path: '/space', element: <SpaceManagement/>}
+      {path: '/space', element: <SpaceManagement/>},
+      {path: '/infrared', element: <Infrared/>},
+      {path: '/infrared/view/:id/:mac/:name', element: <ViewInfrared/>},
+      {path: '/infrared/learning/command/:id', element: <CommandForm/>}
     ]
   }
 ])
