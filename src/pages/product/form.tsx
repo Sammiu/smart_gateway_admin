@@ -23,7 +23,7 @@ const modalStyles: any = {
 const ProductForm: React.FunctionComponent<ProductFormProps> = (props) => {
   const [form] = Form.useForm()
   const [loading, setLoading] = useState<boolean>(false)
-  const [item, setItem] = useState<ProductModel | null>(null)
+  const [item] = useState<ProductModel | null>(null)
   const [spinning, setSpinning] = useState<boolean>(!props.isAdd)
 
   function handleOk(): void {
@@ -75,7 +75,7 @@ const ProductForm: React.FunctionComponent<ProductFormProps> = (props) => {
         setSpinning(false)
       })
     }
-  }, [])
+  }, [form, props.id, props.isAdd])
 
   return (
     <Modal styles={modalStyles}

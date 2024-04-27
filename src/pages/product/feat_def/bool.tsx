@@ -1,5 +1,5 @@
 import React from 'react'
-import {Button, Form, FormListFieldData, Input} from 'antd'
+import {Form, Input} from 'antd'
 
 interface BoolDefProps {
   dataType: string | number

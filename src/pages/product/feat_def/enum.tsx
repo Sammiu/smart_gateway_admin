@@ -1,5 +1,5 @@
 import React from 'react'
-import {Button, Form, FormListFieldData, Input, Space} from 'antd'
+import {Button, Form, Input} from 'antd'
 import {PlusOutlined, MinusCircleOutlined} from '@ant-design/icons'
 
 interface EnumDefProps {

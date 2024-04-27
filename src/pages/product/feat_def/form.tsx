@@ -29,7 +29,7 @@ const FeatureDefForm: React.FunctionComponent<FeatureDefFormProps> = props => {
   const {productId} = useParams()
   const [form] = Form.useForm()
   const [dataType, setDataType] = useState<string | number>('bool')
-  const [item, setItem] = useState<Partial<FeatureDefModel>>({
+  const [item] = useState<Partial<FeatureDefModel>>({
     rwFlag: 'read_write'
   })
   const [loading, setLoading] = React.useState<boolean>(false)
@@ -112,7 +112,7 @@ const FeatureDefForm: React.FunctionComponent<FeatureDefFormProps> = props => {
         setSpinning(false)
       })
     }
-  }, [])
+  }, [form, props.id, props.isAdd])
 
 
   function renderDataTypeDef(): React.ReactElement<any, any> | null {

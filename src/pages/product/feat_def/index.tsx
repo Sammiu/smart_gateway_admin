@@ -63,7 +63,7 @@ const FeatureDefinition: React.FC<any> = props => {
     loadFeats()
   }
 
-  useEffect(loadFeats, [])
+  useEffect(loadFeats, [productId])
 
   function renderBool(dataSpecsList: any[]) {
     return (

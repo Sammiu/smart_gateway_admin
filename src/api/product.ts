@@ -4,7 +4,7 @@ export function getProductData(): Promise<ApiResponse> {
   return get('/api/product/list')
 }
 
-export function getProductById(id: number): Promise<ApiResponse> {
+export function getProductById(id: unknown): Promise<ApiResponse> {
   return get(`/api/product/${id}`)
 }
 
