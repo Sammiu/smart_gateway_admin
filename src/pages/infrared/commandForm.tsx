@@ -86,8 +86,8 @@ const CommandForm: React.FunctionComponent<{}> = props => {
       setCommands(prevState => [...prevState, {ctlAttrDesc, ctlAttr, command: res.data, deviceId: device.id}]);
       setLearning(false)
     } catch (error: any) {
+      message.error({content: error.message || '学习失败', style: {marginTop: '20vh'}})
       setLearning(false)
-      messageApi.open({type: 'error', content: error.message || '学习失败', style: {marginTop: '20vh'}})
     }
   }
 
@@ -117,6 +117,20 @@ const CommandForm: React.FunctionComponent<{}> = props => {
       prevState.splice(index, 1)
       return [...prevState]
     })
+  }
+
+  function validateMode(_: any, value: string): Promise<any> {
+    if (form.getFieldValue(window.POWER_SWITCH) && !value) {
+      return Promise.reject('请选择模式')
+    }
+    return Promise.resolve()
+  }
+
+  function validateFanSpeed(_: any, value: string): Promise<any> {
+    if (form.getFieldValue(window.POWER_SWITCH) && !value) {
+      return Promise.reject('请选择风速')
+    }
+    return Promise.resolve()
   }
 
   useEffect(() => {
@@ -153,12 +167,12 @@ const CommandForm: React.FunctionComponent<{}> = props => {
             <Switch/>
           </Form.Item>
           <Form.Item label="温度" name={window.TARGET_TEMPERATURE}
-                     rules={[{required: true, message: '请输入温度'}]}>
+                     rules={[{validator: validateMode}]}>
             <InputNumber min={attr.targetTemperature?.dataSpecs?.min}
                          max={attr.targetTemperature?.dataSpecs?.max}
                          style={{width: '60%'}}/>
           </Form.Item>
-          <Form.Item label="模式" name={window.MODE} rules={[{required: true, message: '请选择模式'}]}>
+          <Form.Item label="模式" name={window.MODE} rules={[{validator: validateMode}]}>
             <Radio.Group>
               {attr.mode?.dataSpecsList?.map((item: {
                 value: any;
@@ -167,7 +181,7 @@ const CommandForm: React.FunctionComponent<{}> = props => {
                 <Radio.Button key={i} value={item.name}>{MODE_NAME_MAP[item.name]}</Radio.Button>))}
             </Radio.Group>
           </Form.Item>
-          <Form.Item label="风速" name={window.FAN_SPEED} rules={[{required: true, message: '请输入风速'}]}>
+          <Form.Item label="风速" name={window.FAN_SPEED} rules={[{validator: validateFanSpeed}]}>
             <Radio.Group>
               {attr.fanSpeed?.dataSpecsList?.map((item: {
                 value: any;
