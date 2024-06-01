@@ -17,7 +17,7 @@ const SpaceManagement: React.FC<any> = () => {
   }
 
   function handleView(item: any): void {
-    navigate(`/infrared/view/${item.id}/${item.mac}/${item.name}`)
+    navigate(`/infrared/view/${item.id}/${item.name}`)
   }
 
   useEffect(loadDevices, []);

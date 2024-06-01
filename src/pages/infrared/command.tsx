@@ -2,7 +2,12 @@ import React, {useEffect, useState} from 'react'
 import {Button, message, Popconfirm, Space, Table} from 'antd'
 import {PlusOutlined} from '@ant-design/icons'
 import {useParams, useNavigate} from 'react-router-dom'
+import {getDeviceById} from '@api/device'
 import {getInfraredData, deleteInfrared, debugCommand} from '@api/infrared'
+import {
+  DEVICE_AIR_CONDITIONER, DEVICE_SET_TOP_BOX,
+  DEVICE_TELEVISION
+} from '@utils/constants'
 
 interface Props {
   updateCount: (count: number) => void
@@ -11,9 +16,10 @@ interface Props {
 const ViewInfraredCommand: React.FC<Props> = props => {
 
   const navigate = useNavigate()
-  const {id, mac, name} = useParams()
+  const {id, name} = useParams()
   const [messageApi] = message.useMessage()
   const [dataSource, setDataSource] = useState<ProductModel[]>()
+  const [device,setDevice] = useState<DeviceModel>()
   const [loading, setLoading] = useState<boolean>(true)
 
   function loadInfraredData(): void {
@@ -23,12 +29,12 @@ const ViewInfraredCommand: React.FC<Props> = props => {
       setLoading(false)
     }, reason => {
       setLoading(false)
-      messageApi.open({type: 'error', content: reason.message || '学习失败', style: {marginTop: '20vh'}});
+      messageApi.open({type: 'error', content: reason.message, style: {marginTop: '20vh'}});
     })
   }
 
   function handleDebug({command}: any): void {
-    const params = {mac: mac, command}
+    const params = {mac: device?.mac, command}
     debugCommand(params).then(res => {
       messageApi.open({type: 'success', content: '调试成功', style: {marginTop: '20vh'}})
     }, reason => {
@@ -48,11 +54,30 @@ const ViewInfraredCommand: React.FC<Props> = props => {
   }
 
   function handleAddOrEdit(): void {
-    navigate(`/infrared/learning/command/${id}`)
+    switch (device?.categoryKey){
+      case DEVICE_AIR_CONDITIONER:
+        navigate(`/infrared/air-conditioner/learning/command/${id}`)
+        break
+      case DEVICE_TELEVISION:
+        navigate(`/infrared/television/learning/command/${id}`)
+        break
+      case DEVICE_SET_TOP_BOX:
+        navigate(`/infrared/set-top-box/learning/command/${id}`)
+    }
   }
 
 
-  useEffect(loadInfraredData, [id, messageApi])
+  useEffect(() => {
+    Promise.all([getInfraredData(id), getDeviceById(id)]).then(resArr => {
+      setDataSource(resArr[0].data)
+      setDevice(resArr[1].data)
+      props.updateCount(resArr[0].data?.length || 0)
+      setLoading(false)
+    }, reason => {
+      setLoading(false)
+      messageApi.open({type: 'error', content: reason.message, style: {marginTop: '20vh'}});
+    })
+  }, [id, messageApi])
 
   return (
     <div className='padding-10'>

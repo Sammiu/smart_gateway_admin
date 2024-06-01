@@ -10,28 +10,13 @@ export const mapOfProtocolName: Map<number, string> = new Map<number, string>([
 
 export const DEVICE_UNKNOWN: number = 0;
 export const DEVICE_SWITCH: number = 1;
-export const DEVICE_AIR_CONDITIONER: number = 2;
-export const DEVICE_TELEVISION: number = 3;
-export const DEVICE_SET_TOP_BOX: number = 4;
-
-export const mapOfDeviceTypeName: Map<number, string> = new Map<number, string>([
-  [DEVICE_UNKNOWN, "未知设备"],
-  [DEVICE_SWITCH, "开关"],
-  [DEVICE_AIR_CONDITIONER, "空调"],
-  [DEVICE_TELEVISION, "电视机"],
-  [DEVICE_SET_TOP_BOX, "机顶盒"]
-])
+export const DEVICE_AIR_CONDITIONER: string = 'air_conditioner'
+export const DEVICE_TELEVISION: string = 'television'
+export const DEVICE_SET_TOP_BOX: string = 'set_top_box'
 
 export const PROTOCOLS: Option[] = [
   {text: mapOfProtocolName.get(PROTOCOL_IR), value: PROTOCOL_IR},
   {text: mapOfProtocolName.get(PROTOCOL_RF), value: PROTOCOL_RF},
-]
-
-export const DEVICE_TYPES: Option[] = [
-  {text: mapOfDeviceTypeName.get(DEVICE_SWITCH), value: DEVICE_SWITCH},
-  {text: mapOfDeviceTypeName.get(DEVICE_AIR_CONDITIONER), value: DEVICE_AIR_CONDITIONER},
-  {text: mapOfDeviceTypeName.get(DEVICE_TELEVISION), value: DEVICE_TELEVISION},
-  {text: mapOfDeviceTypeName.get(DEVICE_SET_TOP_BOX), value: DEVICE_SET_TOP_BOX}
 ]
 
 export const NODE_TYPES: Option[] = [
@@ -58,7 +43,7 @@ export const MODE_NAME_MAP: { [key: string]: string } = {
   dehumidify: '除湿',
   fan: '通风',
   auto: '自动',
-  hot: '制热'
+  heating: '制热'
 }
 
 export const FAN_SPEED_NAME_MAP: { [key: string]: string } = {
@@ -66,6 +51,16 @@ export const FAN_SPEED_NAME_MAP: { [key: string]: string } = {
   low: '低风',
   middle: '中风',
   high: '高风'
+}
+
+export const TV_BUTTON_NAME_MAP: { [key: string]: string } = {
+  decrease: '音量-',
+  increase: '音量+',
+  left: '左',
+  right: '右',
+  up: '上',
+  down: '下',
+  sure: '确定'
 }
 
 window.POWER_SWITCH = 'switch'

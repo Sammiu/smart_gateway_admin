@@ -2,38 +2,36 @@ import React, {useEffect, useState} from 'react'
 import {
   Breadcrumb,
   Button,
-  Checkbox,
   Form,
-  InputNumber,
   message,
   Popconfirm,
   Radio,
   Row,
   Space,
   Spin,
-  Switch,
   Table
 } from 'antd'
 import {useNavigate, useParams} from 'react-router-dom'
 import {useCtlAttribute} from '@base/hooks'
 import {getDeviceById} from '@api/device'
 import {LeftOutlined} from '@ant-design/icons'
+import {TV_BUTTON_NAME_MAP} from '@utils/constants'
 import {batchAddCommand, debugCommand, infraredLearning} from '@api/infrared'
-import {MODE_NAME_MAP, FAN_SPEED_NAME_MAP} from '@utils/constants'
+import {CheckboxChangeEvent} from "antd/es/checkbox";
 
-const labelCol = {xs: 24, md: 6, lg: 5, xl: 5, xxl: 2}
-const wrapperCol = {xs: 24, md: 16, lg: 14, xl: 10, xxl: 6}
+const labelCol = {xs: 24, md: 6, lg: 4, xl: 4, xxl: 2}
+const wrapperCol = {xs: 24, md: 18, lg: 20, xl: 20, xxl: 22}
 const tailFormItemLayout = {
   wrapperCol: {
     xs: {offset: 0},
     md: {offset: 6},
-    lg: {offset: 5},
-    xl: {offset: 5},
+    lg: {offset: 4},
+    xl: {offset: 4},
     xxl: {offset: 2}
   }
 }
 
-const CommandForm: React.FunctionComponent<{}> = props => {
+const TVCmdForm: React.FunctionComponent<{}> = props => {
 
   const {id} = useParams()
   const [attr, setProductId] = useCtlAttribute()
@@ -44,51 +42,53 @@ const CommandForm: React.FunctionComponent<{}> = props => {
   const [loading, setLoading] = useState<boolean>(true)
   const [commands, setCommands] = useState<any[]>([])
   const [device, setDevice] = useState<Partial<DeviceModel>>({})
+  const [selectedValue, setSelectedValue] = useState<string>()
 
   function onClickBack(): void {
     navigate(-1)
   }
 
   function handleLearning(): void {
-    form.validateFields().then(async (values) => {
+    if (selectedValue) {
+      const strArr = selectedValue.split('_')
+      learningCommand(strArr[0], `${strArr[1]}_${strArr[2]}`)
+    } else {
+      message.warning({content: '请选择按键', style: {marginTop: '20vh'}})
+    }
+  }
 
-      if (values.increaseTemperature) {
-        const mode: string = values[window.MODE]
-        const fanSpeed: string = values[window.FAN_SPEED]
-        const max = attr.targetTemperature?.dataSpecs?.max || 32
-        for (let i = values[window.TARGET_TEMPERATURE]; i <= max; i++) {
-          form.setFieldValue(window.TARGET_TEMPERATURE, i)
-          const ctlAttr: string = `on-${i}-${mode}-${fanSpeed}`
-          const ctlAttrDesc: string = `开-${i}°c-${MODE_NAME_MAP[mode]}-${FAN_SPEED_NAME_MAP[fanSpeed]}`
-          await learningCommand(ctlAttrDesc, ctlAttr)
-        }
-      } else {
-        if (values[window.POWER_SWITCH]) {
-          const temperature: number = values[window.TARGET_TEMPERATURE]
-          const mode: string = values[window.MODE]
-          const fanSpeed: string = values[window.FAN_SPEED]
-          const ctlAttr: string = `on-${temperature}-${mode}-${fanSpeed}`
-          const ctlAttrDesc: string = `开-${temperature}°c-${MODE_NAME_MAP[mode]}-${FAN_SPEED_NAME_MAP[fanSpeed]}`
-          await learningCommand(ctlAttrDesc, ctlAttr)
-        } else {
-          await learningCommand('关', 'off')
-        }
-      }
-    }).catch((info) => {
-      console.log('Validate Failed:', info);
+  function learningCommand(ctlAttrDesc: string, ctlAttr: string): void {
+    setLearning(true)
+    infraredLearning(device.mac).then(res => {
+      putCommand(ctlAttrDesc, ctlAttr, res.data)
+      setLearning(false)
+    }).catch(error => {
+      message.error({content: error.message || '学习失败', style: {marginTop: '20vh'}})
+      setLearning(false)
     })
   }
 
-  async function learningCommand(ctlAttrDesc: string, ctlAttr: string): Promise<void> {
-    try {
-      setLearning(true)
-      const res = await infraredLearning(device.mac);
-      setCommands(prevState => [...prevState, {ctlAttrDesc, ctlAttr, command: res.data, deviceId: device.id}]);
-      setLearning(false)
-    } catch (error: any) {
-      message.error({content: error.message || '学习失败', style: {marginTop: '20vh'}})
-      setLearning(false)
+  function putCommand(ctlAttrDesc: string, ctlAttr: string, command: unknown): void {
+    const index: number = commands.findIndex(item => item.ctlAttr === ctlAttr)
+    if (index > -1) {
+      setCommands(prevState => {
+        prevState[index].command = command
+        return [...prevState]
+      })
+    } else {
+      setCommands(prevState => [...prevState, {
+        id: Date.now(),
+        ctlAttrDesc,
+        ctlAttr,
+        command: command,
+        deviceId: device.id
+      }]);
     }
+  }
+
+  function onChange(e: CheckboxChangeEvent) {
+    setSelectedValue(e.target.value)
+    console.log('Selected Value:', e.target.value);
   }
 
   function handleSave(): void {
@@ -119,24 +119,7 @@ const CommandForm: React.FunctionComponent<{}> = props => {
     })
   }
 
-  function validateMode(_: any, value: string): Promise<any> {
-    if (form.getFieldValue(window.POWER_SWITCH) && !value) {
-      return Promise.reject('请选择模式')
-    }
-    return Promise.resolve()
-  }
-
-  function validateFanSpeed(_: any, value: string): Promise<any> {
-    if (form.getFieldValue(window.POWER_SWITCH) && !value) {
-      return Promise.reject('请选择风速')
-    }
-    return Promise.resolve()
-  }
-
-  useEffect(() => {
-    setLoading(false)
-    form.setFieldValue(window.TARGET_TEMPERATURE, attr.targetTemperature?.dataSpecs?.min)
-  }, [attr]);
+  useEffect(() => setLoading(false), [attr]);
 
   useEffect(() => {
     getDeviceById(id).then(res => {
@@ -146,6 +129,21 @@ const CommandForm: React.FunctionComponent<{}> = props => {
       setLoading(false)
     })
   }, [id, setProductId])
+
+  function renderFormItems(): Array<React.ReactElement<any>> {
+    const elements: Array<React.ReactElement<any>> = []
+    for (const key in attr) {
+      const item = attr[key]
+      elements.push(
+        <Form.Item label={item.name} labelCol={labelCol} wrapperCol={wrapperCol} key={key}>
+          {item?.dataSpecsList?.map((spec: SpacesItem, i: React.Key | null | undefined) => (
+            <Radio.Button key={i} value={`${spec.label}_${key}_${spec.value}`}>{spec.label}</Radio.Button>
+          ))}
+        </Form.Item>
+      )
+    }
+    return elements
+  }
 
   return (
     <Spin spinning={loading}>
@@ -162,38 +160,11 @@ const CommandForm: React.FunctionComponent<{}> = props => {
         </Button>
       </Row>
       <div className="card_body">
-        <Form form={form} labelCol={labelCol} wrapperCol={wrapperCol}>
-          <Form.Item label="电源开关" name={window.POWER_SWITCH} initialValue={false} valuePropName="checked">
-            <Switch/>
-          </Form.Item>
-          <Form.Item label="温度" name={window.TARGET_TEMPERATURE}
-                     rules={[{validator: validateMode}]}>
-            <InputNumber min={attr.targetTemperature?.dataSpecs?.min}
-                         max={attr.targetTemperature?.dataSpecs?.max}
-                         style={{width: '60%'}}/>
-          </Form.Item>
-          <Form.Item label="模式" name={window.MODE} rules={[{validator: validateMode}]}>
-            <Radio.Group>
-              {attr.mode?.dataSpecsList?.map((item: {
-                value: any;
-                name: string | number
-              }, i: React.Key | null | undefined) => (
-                <Radio.Button key={i} value={item.name}>{MODE_NAME_MAP[item.name]}</Radio.Button>))}
+        <Form form={form}>
+          <Form.Item>
+            <Radio.Group style={{width: '100%'}} onChange={onChange}>
+              {renderFormItems()}
             </Radio.Group>
-          </Form.Item>
-          <Form.Item label="风速" name={window.FAN_SPEED} rules={[{validator: validateFanSpeed}]}>
-            <Radio.Group>
-              {attr.fanSpeed?.dataSpecsList?.map((item: {
-                value: any;
-                name: string | number
-              }, i: React.Key | null | undefined) => (
-                <Radio.Button key={i}
-                              value={item.name}>{FAN_SPEED_NAME_MAP[item.name]}</Radio.Button>))}
-            </Radio.Group>
-          </Form.Item>
-          <Form.Item {...tailFormItemLayout} name="increaseTemperature" valuePropName="checked"
-                     initialValue={false}>
-            <Checkbox>温度自增</Checkbox>
           </Form.Item>
           <Form.Item {...tailFormItemLayout} >
             <Button loading={learning} type="primary" onClick={handleLearning}>开始学习</Button>
@@ -230,4 +201,4 @@ const CommandForm: React.FunctionComponent<{}> = props => {
   )
 }
 
-export default CommandForm
+export default TVCmdForm

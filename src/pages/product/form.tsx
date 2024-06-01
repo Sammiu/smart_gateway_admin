@@ -1,6 +1,7 @@
 import React, {useEffect, useState} from 'react'
 import {Form, Input, Modal, Select, Spin} from 'antd'
 import {NODE_TYPES} from '@utils/constants'
+import {getCategoryData} from '@api/category'
 import {createProduct, getProductById, updateProduct} from '@api/product'
 
 interface ProductFormProps {
@@ -24,7 +25,8 @@ const ProductForm: React.FunctionComponent<ProductFormProps> = (props) => {
   const [form] = Form.useForm()
   const [loading, setLoading] = useState<boolean>(false)
   const [item] = useState<ProductModel | null>(null)
-  const [spinning, setSpinning] = useState<boolean>(!props.isAdd)
+  const [spinning, setSpinning] = useState<boolean>(true)
+  const [categories, setCategories] = useState<CategoryModel[]>()
 
   function handleOk(): void {
     form.validateFields().then((values) => {
@@ -65,11 +67,20 @@ const ProductForm: React.FunctionComponent<ProductFormProps> = (props) => {
 
   useEffect(() => {
     if (!props.isAdd) {
-      getProductById(props.id).then(res => {
-        const {name, nodeType, description} = res.data
+      Promise.all([getProductById(props.id), getCategoryData()]).then(resArr => {
+        const {categoryId, name, nodeType, description} = resArr[0].data
+        form.setFieldValue('categoryId', categoryId)
         form.setFieldValue('name', name)
         form.setFieldValue('nodeType', nodeType)
         form.setFieldValue('description', description)
+        setCategories(resArr[1].data)
+        setSpinning(false)
+      }, () => {
+        setSpinning(false)
+      })
+    } else {
+      getCategoryData().then(res => {
+        setCategories(res.data)
         setSpinning(false)
       }, () => {
         setSpinning(false)
@@ -94,6 +105,12 @@ const ProductForm: React.FunctionComponent<ProductFormProps> = (props) => {
                      rules={requiredRules('请选择节点类型')}>
             <Select>
               {NODE_TYPES.map(item => (<Select.Option value={item.value} key={item.value}>{item.text}</Select.Option>))}
+            </Select>
+          </Form.Item>
+          <Form.Item name="categoryId" label="设备类型" initialValue={item?.categoryId}
+                     rules={requiredRules('请选择设备类型')}>
+            <Select>
+              {categories?.map(item => (<Select.Option value={item.id} key={item.id}>{item.name}</Select.Option>))}
             </Select>
           </Form.Item>
           <Form.Item name="description" label="描述" initialValue={item?.description}>

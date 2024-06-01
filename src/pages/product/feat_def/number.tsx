@@ -109,6 +109,11 @@ const NumberRange: FunctionComponent<NumberRangeProps> = props => {
 
   return (
     <div>
+      <Form.Item name={['dataSpecs', 'label']} label="标签"
+                 rules={[...requiredRules('请输入标签')]}
+                 initialValue={props.dataSpecs?.label}>
+        <Input type="text" placeholder="请输入标签" autoComplete="off"/>
+      </Form.Item>
       <Form.Item label="取值范围" style={{margin: 0}}>
         <Form.Item name={['dataSpecs', 'min']}
                    initialValue={props.dataSpecs?.min}

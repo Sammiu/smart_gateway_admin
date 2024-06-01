@@ -36,6 +36,7 @@ declare interface CategoryModel {
 declare interface DeviceModel {
   id: number
   categoryId: number
+  categoryKey: string
   spaceId: number
   remoteId: string
   name: string
@@ -61,9 +62,16 @@ declare interface FeatureDefModel {
   createDateTime?: string
 }
 
+declare interface SpacesItem {
+  value: any;
+  name: string | number
+  label: string
+}
+
 declare interface ProductModel {
   id?: number
-  type: number
+  categoryId: number
+  categoryKey: string
   name: string
   nodeType: number
   key?: string

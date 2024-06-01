@@ -40,6 +40,13 @@ const BoolDef: React.FunctionComponent<BoolDefProps> = (props) => {
     return Promise.resolve()
   }
 
+  function validateLabel(_: any, value: string): Promise<any> {
+    if (value) {
+      return Promise.resolve()
+    }
+    return Promise.reject('请输入标签')
+  }
+
   return (
     <Form.Item label="布尔值" required={true}>
       <Form.List name="dataSpecsList" initialValue={props.dataSpecsList || [{}, {}]}>
@@ -60,7 +67,15 @@ const BoolDef: React.FunctionComponent<BoolDefProps> = (props) => {
                   style={nameStyle}
                   initialValue={props.dataSpecsList?.[key].name}
                   rules={[{validator: validateDescInput}]}>
-                  <Input  autoComplete="off" placeholder={placeholderMap[name]} maxLength={20}/>
+                  <Input autoComplete="off" placeholder={placeholderMap[name]} maxLength={20}/>
+                </Form.Item>
+                <Form.Item
+                  {...restField}
+                  name={[name, 'label']}
+                  style={{marginLeft: 15}}
+                  initialValue={props.dataSpecsList?.[key].label}
+                  rules={[{validator: validateLabel}]}>
+                  <Input autoComplete="off" placeholder="标签"/>
                 </Form.Item>
                 <Form.Item
                   {...restField}

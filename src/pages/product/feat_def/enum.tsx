@@ -27,19 +27,17 @@ const EnumDef: React.FunctionComponent<EnumDefProps> = (props) => {
   const form = Form.useFormInstance()
 
   function validateIntRange(_: any, value: string): Promise<any> {
+    const position = parseInt(_.fullField.match(/\.(\d+)\./)[1]);
     const regex = /^-?[0-9]{1,10}$/;
-
     const dataSpecsList: any[] = form.getFieldValue('dataSpecsList')
-    const valueSet: Set<String> = new Set()
-    const result = dataSpecsList.some(item => {
-      if (valueSet.has(item.value)) {
-        return true
+    const valueSet: Set<string> = dataSpecsList.reduce((vSet, item, index) => {
+      if (index !== position && item.value) {
+        vSet.add(item.value)
       }
-      valueSet.add(item.value)
-      return false
-    })
+      return vSet
+    }, new Set<string>())
 
-    if (result) {
+    if (valueSet.has(value)) {
       return Promise.reject('参数值不能相同')
     }
 
@@ -52,22 +50,17 @@ const EnumDef: React.FunctionComponent<EnumDefProps> = (props) => {
     return Promise.reject('支持整型, 取值范围：-2147483648 ~ 2147483647')
   }
 
-  function validateDescInput(_: any, value: string): Promise<any> {
-    if (!value) {
-      return Promise.reject('参数描述不能为空')
-    }
-
+  function validateInput(_: any, value: string): Promise<any> {
+    const position = parseInt(_.fullField.match(/\.(\d+)\./)[1]);
     const dataSpecsList: any[] = form.getFieldValue('dataSpecsList')
-    const nameSet: Set<String> = new Set()
-    const result = dataSpecsList.some(item => {
-      if (nameSet.has(item.name)) {
-        return true
+    const valueSet: Set<string> = dataSpecsList.reduce((vSet, item, index) => {
+      if (index !== position && item.value) {
+        vSet.add(item.value)
       }
-      nameSet.add(item.name)
-      return false
-    })
+      return vSet
+    }, new Set<string>())
 
-    if (result) {
+    if (valueSet.has(value)) {
       return Promise.reject('参数描述不能相同')
     }
 
@@ -78,40 +71,59 @@ const EnumDef: React.FunctionComponent<EnumDefProps> = (props) => {
     return Promise.resolve()
   }
 
+  function validateLabel(_: any, value: string): Promise<any> {
+    if (value) {
+      return Promise.resolve()
+    }
+    return Promise.reject('请输入标签')
+  }
+
   return (
     <Form.Item label="枚举型" required={true}>
       <Form.List name="dataSpecsList" initialValue={props.dataSpecsList?.length || [{}]}>
         {(fields, {add, remove}) => (
           <>
             {fields.map(({key, name, ...restField}) => (
-              <div key={key} style={{display: 'flex'}}>
-                <Form.Item
-                  {...restField}
-                  name={[name, 'value']}
-                  label="参考值"
-                  style={style}
-                  initialValue={props.dataSpecsList?.[key].value}
-                  rules={[{validator: validateIntRange}]}>
-                  <Input placeholder="编号如'0'" autoComplete="off"/>
-                </Form.Item>
-                <span style={betweenStyle}>~</span>
-                <Form.Item
-                  {...restField}
-                  name={[name, 'name']}
-                  label="参数描述"
-                  style={style}
-                  initialValue={props.dataSpecsList?.[key].name}
-                  rules={[{validator: validateDescInput}]}>
-                  <Input placeholder="对该枚举项的描述"/>
-                </Form.Item>
-                <Form.Item
-                  {...restField}
-                  name={[name, 'dataType']}
-                  hidden={true}
-                  initialValue={props.dataType}>
-                  <Input autoComplete="off"/>
-                </Form.Item>
-                <MinusCircleOutlined style={removeStyle} onClick={() => remove(name)}/>
+              <div>
+                <div key={key} style={{display: 'flex'}}>
+                  <Form.Item
+                    {...restField}
+                    name={[name, 'value']}
+                    label="参考值"
+                    style={style}
+                    initialValue={props.dataSpecsList?.[key].value}
+                    rules={[{validator: validateIntRange}]}>
+                    <Input placeholder="编号如'0'" autoComplete="off"/>
+                  </Form.Item>
+                  <span style={betweenStyle}>~</span>
+                  <Form.Item
+                    {...restField}
+                    name={[name, 'name']}
+                    label="参数描述"
+                    style={style}
+                    initialValue={props.dataSpecsList?.[key].name}
+                    rules={[{validator: validateInput}]}>
+                    <Input placeholder="对该枚举项的描述"/>
+                  </Form.Item>
+                  <span style={betweenStyle}>~</span>
+                  <Form.Item
+                    {...restField}
+                    name={[name, 'label']}
+                    label="标签"
+                    style={style}
+                    initialValue={props.dataSpecsList?.[key].label}
+                    rules={[{validator: validateLabel}]}>
+                    <Input placeholder="枚举项的标签"/>
+                  </Form.Item>
+                  <Form.Item
+                    {...restField}
+                    name={[name, 'dataType']}
+                    hidden={true}
+                    initialValue={props.dataType}>
+                    <Input autoComplete="off"/>
+                  </Form.Item>
+                  <MinusCircleOutlined style={removeStyle} onClick={() => remove(name)}/>
+                </div>
               </div>
             ))}
             <div>

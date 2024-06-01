@@ -73,6 +73,7 @@ export default function ProductManagement(props: any): React.ReactElement {
           <Table.Column dataIndex="id" key="id" title="序号" align="center"/>
           <Table.Column dataIndex="name" key="name" title="产品名称" align="center"/>
           <Table.Column dataIndex="nodeName" key="nodeName" title="节点类型" align="center"/>
+          <Table.Column dataIndex="categoryName" key="categoryName" title="设备类型" align="center"/>
           <Table.Column dataIndex="createDateTime" key="createDateTime" title="创建时间" align="center"/>
           <Table.Column key="operate" title="操作" align="center" render={(_, record) => (
             <Space size={'small'}>
