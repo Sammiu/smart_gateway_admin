@@ -40,7 +40,8 @@ const items: MenuItem[] = [
     getItem('设备', 'nav_2_4'),
   ]),
   getItem('协议控制', 'nav_3', <MailOutlined/>, [
-    getItem('红外', 'nav_3_1')
+    getItem('红外', 'nav_3_1'),
+    getItem('射频', 'nav_3_2')
   ])
 ];
 
@@ -51,7 +52,8 @@ const mapOfUrl: Map<string, string> = new Map([
   ['nav_2_2', '/category'],
   ['nav_2_3', '/space'],
   ['nav_2_4', '/device'],
-  ['nav_3_1', '/infrared']
+  ['nav_3_1', '/infrared'],
+  ['nav_3_2', '/radio-frequency']
 ])
 
 function App(): React.ReactElement {

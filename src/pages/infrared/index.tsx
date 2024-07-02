@@ -3,7 +3,7 @@ import {Breadcrumb, Button, Space, Table} from 'antd'
 import {getInfraredDevices} from '@api/infrared'
 import {useNavigate} from 'react-router-dom'
 
-const SpaceManagement: React.FC<any> = () => {
+const InfraredManagement: React.FC<any> = () => {
   const navigate = useNavigate()
   const [dataSource, setDataSource] = useState<DeviceModel[]>()
   const [loading, setLoading] = useState<boolean>(true)
@@ -46,4 +46,4 @@ const SpaceManagement: React.FC<any> = () => {
   )
 }
 
-export default SpaceManagement
+export default InfraredManagement

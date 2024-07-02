@@ -17,8 +17,10 @@ const DeviceManagement: React.LazyExoticComponent<any> = lazy(() => import('@pag
 const DeviceForm: React.LazyExoticComponent<any> = lazy(() => import('pages/device/form'))
 const Infrared: React.LazyExoticComponent<any> = lazy(() => import('pages/infrared'))
 const ViewInfrared: React.LazyExoticComponent<any> = lazy(() => import('pages/infrared/view'))
-const AirCmdForm: React.LazyExoticComponent<any> = lazy(() => import('@pages/infrared/AirCmdForm'))
-const TVCmdForm: React.LazyExoticComponent<any> = lazy(() => import('@pages/infrared/TVCmdForm'))
+const AirCmdForm: React.LazyExoticComponent<any> = lazy(() => import('@pages/infrared/airCmdForm'))
+const TVCmdForm: React.LazyExoticComponent<any> = lazy(() => import('@pages/infrared/tvCmdForm'))
+const ViewRadioFrequency: React.LazyExoticComponent<any> = lazy(() => import('@pages/radio-frequency'))
+const RadioFrequencyForm: React.LazyExoticComponent<any> = lazy(() => import('@pages/radio-frequency/form'))
 
 const router: RemixRouter = createBrowserRouter([
   {
@@ -43,7 +45,9 @@ const router: RemixRouter = createBrowserRouter([
       {path: '/infrared/view/:id/:name', element: <ViewInfrared/>},
       {path: '/infrared/air_conditioner/learning/command/:id', element: <AirCmdForm/>},
       {path: '/infrared/television/learning/command/:id', element: <TVCmdForm/>},
-      {path: '/infrared/set-top-box/learning/command/:id', element: <TVCmdForm/>}
+      {path: '/infrared/set-top-box/learning/command/:id', element: <TVCmdForm/>},
+      {path: '/radio-frequency', element: <ViewRadioFrequency/>},
+      {path: '/radio-frequency/edit/:id/:name', element: <RadioFrequencyForm/>},
     ]
   }
 ])
