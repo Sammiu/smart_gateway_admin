@@ -79,7 +79,6 @@ const SpaceManagement: React.FC<any> = () => {
   }
 
   function handleDelete(item: any): void {
-    console.log(item)
     setLoading(true)
     deleteSpace(item.id).then(res => {
       loadSpaces()

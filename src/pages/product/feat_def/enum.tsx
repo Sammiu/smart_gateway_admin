@@ -84,8 +84,8 @@ const EnumDef: React.FunctionComponent<EnumDefProps> = (props) => {
         {(fields, {add, remove}) => (
           <>
             {fields.map(({key, name, ...restField}) => (
-              <div>
-                <div key={key} style={{display: 'flex'}}>
+              <div key={key}>
+                <div  style={{display: 'flex'}}>
                   <Form.Item
                     {...restField}
                     name={[name, 'value']}

@@ -31,7 +31,7 @@ const tailFormItemLayout = {
   }
 }
 
-const TVCmdForm: React.FunctionComponent<{}> = props => {
+const TvCmdForm: React.FunctionComponent<{}> = props => {
 
   const {id} = useParams()
   const [attr, setProductId] = useCtlAttribute()
@@ -201,4 +201,4 @@ const TVCmdForm: React.FunctionComponent<{}> = props => {
   )
 }
 
-export default TVCmdForm
+export default TvCmdForm

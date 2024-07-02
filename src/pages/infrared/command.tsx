@@ -56,7 +56,7 @@ const ViewInfraredCommand: React.FC<Props> = props => {
   function handleAddOrEdit(): void {
     switch (device?.categoryKey){
       case DEVICE_AIR_CONDITIONER:
-        navigate(`/infrared/air-conditioner/learning/command/${id}`)
+        navigate(`/infrared/air_conditioner/learning/command/${id}`)
         break
       case DEVICE_TELEVISION:
         navigate(`/infrared/television/learning/command/${id}`)
