@@ -14,6 +14,14 @@ export const DEVICE_AIR_CONDITIONER: string = 'air_conditioner'
 export const DEVICE_TELEVISION: string = 'television'
 export const DEVICE_SET_TOP_BOX: string = 'set_top_box'
 
+export const CATEGORY_PANEL: string = 'panel'
+export const CATEGORY_AIR_CONDITIONER: string = 'air_conditioner'
+export const CATEGORY_TELEVISION: string = 'television'
+export const CATEGORY_SET_TOP_BOX: string = 'set_top_box'
+export const CATEGORY_FAN: string = 'fan'
+
+// export const
+
 export const PROTOCOLS: Option[] = [
   {text: mapOfProtocolName.get(PROTOCOL_IR), value: PROTOCOL_IR},
   {text: mapOfProtocolName.get(PROTOCOL_RF), value: PROTOCOL_RF},
@@ -63,7 +71,18 @@ export const TV_BUTTON_NAME_MAP: { [key: string]: string } = {
   sure: '确定'
 }
 
+window.ACTION_SMART_DEVICE = 'smart_device_action'
+window.ACTION_SMART_SCENE = 'smart_scene_action'
+window.SMART_SCENE_DISABLE = 'smart_scene_disable'
+window.SMART_SCENE_ENABLE = 'smart_scene_enable'
+window.SMART_SCENE_EXECUTE = 'smart_scene_execute'
 window.POWER_SWITCH = 'switch'
+window.POWER_ON = 'on'
+window.POWER_OFF = 'off'
 window.TARGET_TEMPERATURE = 'targetTemperature'
 window.MODE = 'mode'
 window.FAN_SPEED = 'fanSpeed'
+window.EXECUTE_EDGE_MODE = 'edge_mode'
+window.EXECUTE_CLOUD_MODE = 'cloud_mode'
+window.TRIGGER_MANUAL_CLICK_TYPE = 'manual_click_trigger'
+window.TRIGGER_SMART_DEVICE_TYPE = 'smart_device_trigger'

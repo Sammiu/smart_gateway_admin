@@ -20,7 +20,7 @@ const RadioFrequencyManagement: React.FC<any> = () => {
     navigate(`/radio-frequency/edit/${item.id}/${item.name}`)
   }
 
-  useEffect(loadDevices, []);
+  useEffect(loadDevices, [])
 
   return (
     <div>

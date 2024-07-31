@@ -16,7 +16,7 @@ interface Props {
 const ViewInfraredCommand: React.FC<Props> = props => {
 
   const navigate = useNavigate()
-  const {id, name} = useParams()
+  const {id} = useParams()
   const [messageApi] = message.useMessage()
   const [dataSource, setDataSource] = useState<ProductModel[]>()
   const [device,setDevice] = useState<DeviceModel>()

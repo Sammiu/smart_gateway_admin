@@ -21,6 +21,8 @@ const AirCmdForm: React.LazyExoticComponent<any> = lazy(() => import('@pages/inf
 const TVCmdForm: React.LazyExoticComponent<any> = lazy(() => import('@pages/infrared/tvCmdForm'))
 const ViewRadioFrequency: React.LazyExoticComponent<any> = lazy(() => import('@pages/radio-frequency'))
 const RadioFrequencyForm: React.LazyExoticComponent<any> = lazy(() => import('@pages/radio-frequency/form'))
+const SceneManagement: React.LazyExoticComponent<any> = lazy(() => import('@pages/scene'))
+const SceneForm: React.LazyExoticComponent<any> = lazy(() => import('@pages/scene/form'))
 
 const router: RemixRouter = createBrowserRouter([
   {
@@ -48,6 +50,9 @@ const router: RemixRouter = createBrowserRouter([
       {path: '/infrared/set-top-box/learning/command/:id', element: <TVCmdForm/>},
       {path: '/radio-frequency', element: <ViewRadioFrequency/>},
       {path: '/radio-frequency/edit/:id/:name', element: <RadioFrequencyForm/>},
+      {path: '/scene', element: <SceneManagement/>},
+      {path: '/scene/add', element: <SceneForm/>},
+      {path: '/scene/edit/:id', element: <SceneForm/>},
     ]
   }
 ])

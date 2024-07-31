@@ -8,7 +8,7 @@ import {
   message, Modal,
   Popconfirm,
   Radio,
-  Row, Select,
+  Row,
   Space,
   Spin,
   Switch,
@@ -19,9 +19,7 @@ import {useCtlAttribute} from '@base/hooks'
 import {getDeviceById} from '@api/device'
 import {LeftOutlined} from '@ant-design/icons'
 import {batchAddCommand, debugCommand, infraredLearning} from '@api/infrared'
-import {MODE_NAME_MAP, FAN_SPEED_NAME_MAP, NODE_TYPES} from '@utils/constants'
-import {Simulate} from "react-dom/test-utils";
-import error = Simulate.error;
+import {MODE_NAME_MAP, FAN_SPEED_NAME_MAP} from '@utils/constants'
 
 const labelCol = {xs: 24, md: 6, lg: 5, xl: 5, xxl: 2}
 const wrapperCol = {xs: 24, md: 16, lg: 14, xl: 10, xxl: 6}
@@ -226,7 +224,7 @@ const AirCmdForm: React.FunctionComponent<{}> = props => {
   useEffect(() => {
     setLoading(false)
     form.setFieldValue(window.TARGET_TEMPERATURE, attr.targetTemperature?.dataSpecs?.min)
-  }, [attr]);
+  }, [attr, form]);
 
   useEffect(() => {
     getDeviceById(id).then(res => {

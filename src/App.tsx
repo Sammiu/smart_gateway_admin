@@ -38,6 +38,7 @@ const items: MenuItem[] = [
     getItem('分类', 'nav_2_2'),
     getItem('空间', 'nav_2_3'),
     getItem('设备', 'nav_2_4'),
+    getItem('场景', 'nav_2_5'),
   ]),
   getItem('协议控制', 'nav_3', <MailOutlined/>, [
     getItem('红外', 'nav_3_1'),
@@ -52,6 +53,7 @@ const mapOfUrl: Map<string, string> = new Map([
   ['nav_2_2', '/category'],
   ['nav_2_3', '/space'],
   ['nav_2_4', '/device'],
+  ['nav_2_5', '/scene'],
   ['nav_3_1', '/infrared'],
   ['nav_3_2', '/radio-frequency']
 ])

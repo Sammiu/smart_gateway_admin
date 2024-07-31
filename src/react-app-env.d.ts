@@ -93,3 +93,61 @@ declare interface Option {
   text: string | undefined
   value: number | string
 }
+
+declare interface TriggerModel {
+  id: number
+  sceneId: number
+  thingId: number
+  thingName: string
+  type: string
+  params: { [key]: unknown }
+  event: string
+  execMode: string
+  description: string
+  createDateTime: string
+}
+
+declare interface ActionModel {
+  id: number
+  sceneId: number
+  thingId: number
+  thingName: string
+  type: string
+  params: { [key]: unknown }
+  enable: boolean
+  execMode: string
+  delay: number
+  description: string
+  createDateTime: string
+}
+
+declare interface SceneModel {
+  id: number
+  spaceId: number
+  spaceName: string
+  name: string
+  enable: boolean
+  actions: Array<Partial<ActionModel>>
+  triggers: Array<Partial<TriggerModel>>
+  description: string
+  createDateTime: string
+}
+
+declare interface SmartDeviceModel {
+  devId: number
+  devName: string
+  categoryId: number
+  categoryName: string
+  categoryKey: string
+  productId: number
+  productName: string
+}
+
+declare interface SmartDevFeatModel {
+  id: number
+  productId: number
+  identifier: string
+  dataType: string
+  specs: { [key: string]: any }
+  names: { [key: string]: string }
+}

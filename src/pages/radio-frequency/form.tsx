@@ -21,11 +21,10 @@ const RadioFrequencyForm: React.FunctionComponent<any> = props => {
   const [messageApi] = message.useMessage()
   const [loading, setLoading] = useState<boolean>(true)
   const [saving, setSaving] = useState<boolean>(false)
-  const [buttons, setButtons] = useState<any[]>()
+  const [buttons] = useState<any[]>()
 
   function loadConf(): void {
     getRadFrequencyConf(id).then(res => {
-      // setButtons(res.data)
       form.setFieldValue('buttons', res.data)
       setLoading(false)
     }, reason => {

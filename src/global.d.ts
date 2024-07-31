@@ -1,6 +1,17 @@
 interface Window {
+  ACTION_SMART_DEVICE: string
+  ACTION_SMART_SCENE: string
   POWER_SWITCH: string
+  POWER_ON: string
+  POWER_OFF: string
   TARGET_TEMPERATURE: string
   MODE: string
   FAN_SPEED: string
+  EXECUTE_CLOUD_MODE: string
+  EXECUTE_EDGE_MODE: string
+  SMART_SCENE_DISABLE: string
+  SMART_SCENE_ENABLE: string
+  SMART_SCENE_EXECUTE: string
+  TRIGGER_MANUAL_CLICK_TYPE: string
+  TRIGGER_SMART_DEVICE_TYPE: string
 }

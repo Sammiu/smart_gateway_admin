@@ -74,11 +74,9 @@ const CategoryFrom: React.FC<any> = () => {
         ]}/>
       </div>
       <Row justify={'space-between'} className="form_group__box">
-
         <Button style={{marginLeft: 30}} icon={<LeftOutlined/>} type="text" onClick={onClickBack}>
           返回列表
         </Button>
-
       </Row>
       <Form form={form} disabled={disabled} labelCol={labelCol} wrapperCol={wrapperCol}
             initialValues={{description: null}}>

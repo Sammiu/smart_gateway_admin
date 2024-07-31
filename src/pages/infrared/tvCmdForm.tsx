@@ -15,7 +15,6 @@ import {useNavigate, useParams} from 'react-router-dom'
 import {useCtlAttribute} from '@base/hooks'
 import {getDeviceById} from '@api/device'
 import {LeftOutlined} from '@ant-design/icons'
-import {TV_BUTTON_NAME_MAP} from '@utils/constants'
 import {batchAddCommand, debugCommand, infraredLearning} from '@api/infrared'
 import {CheckboxChangeEvent} from "antd/es/checkbox";
 
