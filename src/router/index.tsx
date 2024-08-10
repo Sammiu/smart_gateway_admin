@@ -8,6 +8,7 @@ import Error from '@pages/error'
 
 const Category: React.LazyExoticComponent<any> = lazy(() => import( '@pages/category'))
 const DataBackup: React.LazyExoticComponent<any> = lazy(() => import( '@pages/data-backup'))
+const NetworkSetting: React.LazyExoticComponent<any> = lazy(() => import( '@pages/network'))
 const Product: React.LazyExoticComponent<any> = lazy(() => import( '@pages/product'))
 const ProductView: React.LazyExoticComponent<any> = lazy(() => import( '@pages/product/view'))
 const ServiceManagement: React.LazyExoticComponent<any> = lazy(() => import( '@pages/service'))
@@ -31,6 +32,7 @@ const router: RemixRouter = createBrowserRouter([
     errorElement: <Error/>,
     children: [
       {path: '/home', element: <Home/>},
+      {path: '/network-setting', element: <NetworkSetting/>},
       {path: '/category', element: <Category/>},
       {path: '/category/add', element: <CategoryForm/>},
       {path: '/category/edit/:categoryId', element: <CategoryForm/>},

@@ -151,3 +151,14 @@ declare interface SmartDevFeatModel {
   specs: { [key: string]: any }
   names: { [key: string]: string }
 }
+
+declare interface NetworkAddress {
+  ipAddress: string
+  subnetMask: string
+}
+
+declare interface NetworkConf {
+  networkCard: string
+  addresses: Array<NetworkAddress>
+  defGateways: Array<string>
+}

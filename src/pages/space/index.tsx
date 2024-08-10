@@ -3,7 +3,7 @@ import {Breadcrumb, Button, message, Popconfirm, Space, Table} from 'antd'
 import {PlusOutlined} from '@ant-design/icons'
 import {deleteSpace, getSpaceData} from '@api/space'
 import SpaceForm from './form'
-import {isNonEmptyArray, isNullOrEmptyArray} from '@base/utils'
+import {isNotEmptyArray, isNullOrEmptyArray} from '@base/utils'
 
 const SpaceManagement: React.FC<any> = () => {
 
@@ -110,7 +110,7 @@ const SpaceManagement: React.FC<any> = () => {
               <Button type={"primary"} onClick={() => handleEdit(record)}>编辑</Button>
               <Popconfirm title="确定要删除?" onConfirm={() => handleDelete(record)}>
                 <Button danger
-                        style={{visibility: isNonEmptyArray(record.children) ? 'hidden' : 'visible'}}>删除</Button>
+                        style={{visibility: isNotEmptyArray(record.children) ? 'hidden' : 'visible'}}>删除</Button>
               </Popconfirm>
             </Space>
           )}/>

@@ -5,7 +5,7 @@ import {Breadcrumb, Button, Col, Form, Input, message, Row, Spin} from 'antd'
 import {LeftOutlined} from '@ant-design/icons'
 import {createScene, getSceneById, updateScene} from '@api/scene'
 import {NavigateFunction, useNavigate, useParams} from 'react-router-dom'
-import {isNonEmptyArray} from "@base/utils";
+import {isNotEmptyArray} from "@base/utils";
 
 const labelCol = {xs: 24, md: 4, lg: 4, xl: 3, xxl: 2}
 const wrapperCol = {xs: 24, md: 9, lg: 7, xl: 6, xxl: 4}
@@ -49,7 +49,7 @@ const SceneForm: React.FunctionComponent<any> = props => {
   function onClickSave(): void {
     // @ts-ignore
     const triggers: Array<Partial<TriggerModel>> = triggerRef.current.getTriggers()
-    if (!isNonEmptyArray(triggers)) {
+    if (!isNotEmptyArray(triggers)) {
       message.open({type: 'error', content: '请添加触发条件'})
       return
     }

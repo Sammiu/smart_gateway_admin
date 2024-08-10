@@ -4,7 +4,7 @@ export function isObject(objToCheck: any): boolean {
   return objToCheck && _toString.call(objToCheck) === '[Object Object]'
 }
 
-export function isNonEmptyArray(arr: any): boolean {
+export function isNotEmptyArray(arr: any): boolean {
   return Array.isArray(arr) && arr.length > 0
 }
 
