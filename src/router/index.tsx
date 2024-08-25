@@ -7,7 +7,7 @@ import Error from '@pages/error'
 
 
 const Category: React.LazyExoticComponent<any> = lazy(() => import( '@pages/category'))
-const DataBackup: React.LazyExoticComponent<any> = lazy(() => import( '@pages/data-backup'))
+const SystemManagement: React.LazyExoticComponent<any> = lazy(() => import( 'pages/system'))
 const NetworkSetting: React.LazyExoticComponent<any> = lazy(() => import( '@pages/network'))
 const Product: React.LazyExoticComponent<any> = lazy(() => import( '@pages/product'))
 const ProductView: React.LazyExoticComponent<any> = lazy(() => import( '@pages/product/view'))
@@ -38,7 +38,7 @@ const router: RemixRouter = createBrowserRouter([
       {path: '/category/edit/:categoryId', element: <CategoryForm/>},
       {path: '/category/view/:categoryId/:disabled', element: <CategoryForm/>},
       {path: '/service-management', element: <ServiceManagement/>},
-      {path: '/data-backup', element: <DataBackup/>},
+      {path: '/system', element: <SystemManagement/>},
       {path: '/device', element: <DeviceManagement/>},
       {path: '/device/add', element: <DeviceForm/>},
       {path: '/device/edit/:id', element: <DeviceForm/>},

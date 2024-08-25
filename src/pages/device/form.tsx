@@ -105,6 +105,7 @@ const DeviceForm: React.FC<any> = props => {
         </Button>
       </Row>
       <div className="form_group__box" style={{paddingBottom: 0}}>
+        <div className="form_group__title" style={{marginBottom: 50}}>设备信息：</div>
         <Form form={form} labelCol={labelCol} wrapperCol={wrapperCol} initialValues={initialValues}>
           <Form.Item label="设备名称"
                      name="name"

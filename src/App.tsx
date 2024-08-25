@@ -30,7 +30,7 @@ function getItem(
 
 const items: MenuItem[] = [
   getItem('系统管理', 'nav_1', <MailOutlined/>, [
-    getItem('数据备份', 'nav_1_1'),
+    getItem('系统设置', 'nav_1_1'),
     getItem('网络设置', 'nav_1_2'),
   ]),
   getItem('产品管理', 'nav_2', <MailOutlined/>, [
@@ -47,7 +47,7 @@ const items: MenuItem[] = [
 ];
 
 const mapOfUrl: Map<string, string> = new Map([
-  ['nav_1_1', '/data-backup'],
+  ['nav_1_1', '/system'],
   ['nav_1_2', '/network-setting'],
   ['nav_2_1', '/product'],
   ['nav_2_2', '/category'],

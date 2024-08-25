@@ -123,6 +123,10 @@ export function postWithFile(url: string, params?: unknown, handleError?: boolea
   return processRequest(axios.post(url, params, {headers}), handleError)
 }
 
+export function uploadFile(url: string, file: File | FileList, handleError?: boolean): Promise<ApiResponse> {
+  return processRequest(axios.post(url, file), handleError)
+}
+
 /**
  * 以访问表单的格式提交数据
  *

@@ -81,7 +81,7 @@ const CategoryFrom: React.FC<any> = () => {
       <Form form={form} disabled={disabled} labelCol={labelCol} wrapperCol={wrapperCol}
             initialValues={{description: null}}>
         <div className="form_group__box" style={{paddingBottom: 0}}>
-          <div className={styles.form_group__title}>一：基本信息</div>
+          <div className="form_group__title" style={{marginBottom: 50}}>分类信息：</div>
           <Form.Item className="margin_top__30" label="分类名称" name="name"
                      rules={[{validator: validateName}]} required={true}>
             <Input autoComplete="off"/>
