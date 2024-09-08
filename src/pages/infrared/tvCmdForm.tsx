@@ -87,7 +87,6 @@ const TvCmdForm: React.FunctionComponent<{}> = props => {
 
   function onChange(e: CheckboxChangeEvent) {
     setSelectedValue(e.target.value)
-    console.log('Selected Value:', e.target.value);
   }
 
   function handleSave(): void {

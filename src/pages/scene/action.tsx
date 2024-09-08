@@ -13,7 +13,7 @@ interface ActionProps {
 const SceneAction: React.ForwardRefExoticComponent<ActionProps> = React.forwardRef((props, ref) => {
   const [open, setOpen] = useState<boolean>(false)
   const [openSmDevPicker, setOpenSmDevPicker] = useState<boolean>(false)
-  const [position, setPosition] = useState<number>(-1)
+  const [position] = useState<number>(-1)
   const [actions, setActions] = useState<Partial<ActionModel>[]>([])
   const [items] = useState<MenuProps['items']>(
     [
@@ -64,9 +64,6 @@ const SceneAction: React.ForwardRefExoticComponent<ActionProps> = React.forwardR
     }
   }
 
-  function handleAdd(): void {
-  }
-
   function handleCancelPick(): void {
     setOpen(false)
   }
@@ -75,7 +72,6 @@ const SceneAction: React.ForwardRefExoticComponent<ActionProps> = React.forwardR
     setOpen(false)
     setOpenSmDevPicker(false)
     setActions(prevArray => [...prevArray, action])
-    console.log(action)
   }
 
   return (

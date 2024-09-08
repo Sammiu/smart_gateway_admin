@@ -37,13 +37,13 @@ const ipv4Regex: RegExp = /^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:
 const NetworkSetting: React.FunctionComponent<any> = props => {
 
   const [form] = Form.useForm()
+  const [disable, setDisable] = useState<boolean>(false)
   const [loading, setLoading] = useState<boolean>(true)
   const [networkCard, setNetworkCard] = useState<string>()
   const [networkConf, setNetworkConf] = useState<NetworkConf[]>()
 
   function onClickSave(): void {
     form.validateFields().then((values) => {
-      console.log(values)
       setLoading(true)
       updateNetworkConfig(values).then(() => {
         setLoading(false)
@@ -61,10 +61,11 @@ const NetworkSetting: React.FunctionComponent<any> = props => {
     setNetworkCard(event.target.value)
     const item = networkConf?.find(item => item.networkCard === event.target.value)
     if (item) {
-      let {addresses, defGateways} = item
+      let {addresses, defGateways, dhcp} = item
       const addrs: any = isNotEmptyArray(addresses) ? addresses : [{ipaddress: '', subnetMask: ''}]
       const defgats = isNotEmptyArray(defGateways) ? defGateways : ['']
-      form.setFieldsValue({addresses: addrs, defGateways: defgats})
+      form.setFieldsValue({addresses: addrs, defGateways: defgats, dhcp})
+      setDisable(dhcp)
     } else {
       form.setFieldsValue({ipAddresses: [{}], defGateways: ['']})
     }
@@ -141,9 +142,15 @@ const NetworkSetting: React.FunctionComponent<any> = props => {
               {
                 networkConf?.map(item => (
                   <Radio.Button key={item.networkCard} style={cardRadioBtnStyle}
-                                value={item.networkCard}>{item.networkCard}</Radio.Button>
+                                value={item.networkCard}>{item.description}</Radio.Button>
                 ))
               }
+            </Radio.Group>
+          </Form.Item>
+          <Form.Item className="margin_top__30" label="DHCP" name="dhcp" required={true}>
+            <Radio.Group onChange={e => setDisable(e.target.value)}>
+              <Radio value={true} style={{marginLeft: 20}}>启用</Radio>
+              <Radio value={false} style={{marginLeft: 30}}>禁用</Radio>
             </Radio.Group>
           </Form.Item>
           <Form.List name="addresses">
@@ -158,9 +165,10 @@ const NetworkSetting: React.FunctionComponent<any> = props => {
                         {...restField}
                         name={[name, 'ipAddress']}
                         rules={[{validator: validateIpAddress}]}>
-                        <Input style={{width: '75%'}} placeholder="例如：192.168.1.2" autoComplete="off"/>
+                        <Input disabled={disable} style={{width: '75%'}} placeholder="例如：192.168.1.2"
+                               autoComplete="off"/>
                       </Form.Item>
-                      {fields.length > 1 && (
+                      {fields.length > 1 && !disable && (
                         <MinusCircleOutlined style={{marginLeft: 15, fontSize: 16}} onClick={() => remove(name)}/>)
                       }
                     </Form.Item>
@@ -171,12 +179,14 @@ const NetworkSetting: React.FunctionComponent<any> = props => {
                       {...restField}
                       name={[name, 'subnetMask']}
                       rules={[{validator: validateSubnetMask}]}>
-                      <Input style={{width: '75%'}} placeholder="例如：255.255.255.0" autoComplete="off"/>
+                      <Input disabled={disable} style={{width: '75%'}} placeholder="例如：255.255.255.0"
+                             autoComplete="off"/>
                     </Form.Item>
                   </div>
                 ))}
                 <Form.Item {...formItemLayoutWithOutLabel}>
                   <Button
+                    disabled={disable}
                     type="dashed"
                     onClick={() => add()}
                     style={{width: '75%'}}
@@ -191,19 +201,21 @@ const NetworkSetting: React.FunctionComponent<any> = props => {
                 <>
                   {fields.map(({key, name, ...restField}) => (
                     <div key={key} style={{position: 'relative'}}>
-                      {fields.length > 1 && (
+                      {fields.length > 1 && !disable && (
                         <MinusCircleOutlined style={removeBtnStyle} onClick={() => remove(name)}/>)
                       }
                       <Form.Item
                         {...restField}
                         name={[name]}
                         rules={[{validator: validateDefGatewayAddress}]}>
-                        <Input style={{width: '75%'}} placeholder="例如：192.168.1.1" autoComplete="off"/>
+                        <Input disabled={disable} style={{width: '75%'}} placeholder="例如：192.168.1.1"
+                               autoComplete="off"/>
                       </Form.Item>
                     </div>
                   ))}
                   <Form.Item>
                     <Button
+                      disabled={disable}
                       type="dashed"
                       onClick={() => add()}
                       style={{width: '75%'}}

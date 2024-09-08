@@ -3,7 +3,7 @@ import {Breadcrumb, Button, message, Popconfirm, Space, Switch, Table} from 'ant
 import {
   deleteScene,
   disableScene,
-  enableScene,
+  enableScene, execScene,
   getSceneData
 } from '@api/scene'
 import {useNavigate} from 'react-router-dom'
@@ -33,6 +33,17 @@ const SceneManagement: React.FC<any> = () => {
       message.open({type: 'success', content: '删除成功', style: {marginTop: '20vh'}});
     }, reason => {
       message.open({type: 'error', content: '删除失败', style: {marginTop: '20vh'}});
+      setLoading(false)
+    })
+  }
+
+  function handleExecute(item: any): void {
+    setLoading(true)
+    execScene(item.id).then(res => {
+      setLoading(false)
+      message.open({type: 'success', content: '执行成功', style: {marginTop: '20vh'}});
+    }, reason => {
+      message.open({type: 'error', content: '执行失败', style: {marginTop: '20vh'}});
       setLoading(false)
     })
   }
@@ -81,6 +92,7 @@ const SceneManagement: React.FC<any> = () => {
           <Table.Column dataIndex="createDateTime" key="createDateTime" title="创建时间" align="center"/>
           <Table.Column key="operate" title="操作" align="center" render={(_, record: SpaceModel) => (
             <Space size={'middle'}>
+              <Button onClick={() => handleExecute(record)}>执行</Button>
               <Button type="link" onClick={() => handleEdit(record)}>编辑</Button>
               <Popconfirm title="确定要删除?" onConfirm={() => handleDelete(record)}>
                 <Button type="link" danger>删除</Button>

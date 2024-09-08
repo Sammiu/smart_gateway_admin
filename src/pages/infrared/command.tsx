@@ -5,7 +5,9 @@ import {useParams, useNavigate} from 'react-router-dom'
 import {getDeviceById} from '@api/device'
 import {getInfraredData, deleteInfrared, debugCommand} from '@api/infrared'
 import {
-  DEVICE_AIR_CONDITIONER, DEVICE_SET_TOP_BOX,
+  CATEGORY_FAN,
+  DEVICE_AIR_CONDITIONER,
+  DEVICE_SET_TOP_BOX,
   DEVICE_TELEVISION
 } from '@utils/constants'
 
@@ -63,6 +65,10 @@ const ViewInfraredCommand: React.FC<Props> = props => {
         break
       case DEVICE_SET_TOP_BOX:
         navigate(`/infrared/set-top-box/learning/command/${id}`)
+        break
+      case CATEGORY_FAN:
+        navigate(`/infrared/fan/learning/command/${id}`)
+        break
     }
   }
 

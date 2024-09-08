@@ -158,6 +158,8 @@ declare interface NetworkAddress {
 }
 
 declare interface NetworkConf {
+  dhcp: true
+  description: string
   networkCard: string
   addresses: Array<NetworkAddress>
   defGateways: Array<string>

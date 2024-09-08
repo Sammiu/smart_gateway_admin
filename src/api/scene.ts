@@ -5,7 +5,6 @@ export function getSceneData(): Promise<ApiResponse> {
 }
 
 export function getSceneWithNotInclude(sceneId: unknown): Promise<ApiResponse> {
-  console.log('getSceneWithNotInclude')
   return get(`/api/scene/list/${sceneId}`)
 }
 
@@ -19,6 +18,10 @@ export function getSceneById(id: unknown): Promise<ApiResponse> {
 
 export function enableScene(sceneId: number): Promise<ApiResponse> {
   return put(`/api/scene/enable/${sceneId}`)
+}
+
+export function execScene(sceneId: number): Promise<ApiResponse> {
+  return get(`/api/scene/execute/${sceneId}`)
 }
 
 export function disableScene(sceneId: number): Promise<ApiResponse> {

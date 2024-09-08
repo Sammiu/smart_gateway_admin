@@ -50,6 +50,8 @@ const router: RemixRouter = createBrowserRouter([
       {path: '/infrared/air_conditioner/learning/command/:id', element: <AirCmdForm/>},
       {path: '/infrared/television/learning/command/:id', element: <TVCmdForm/>},
       {path: '/infrared/set-top-box/learning/command/:id', element: <TVCmdForm/>},
+      {path: '/infrared/television/learning/command/:id', element: <TVCmdForm/>},
+      {path: '/infrared/fan/learning/command/:id', element: <TVCmdForm/>},
       {path: '/radio-frequency', element: <ViewRadioFrequency/>},
       {path: '/radio-frequency/edit/:id/:name', element: <RadioFrequencyForm/>},
       {path: '/scene', element: <SceneManagement/>},

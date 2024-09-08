@@ -27,7 +27,6 @@ const TriPanelPicker: React.FunctionComponent<TriPanelPickerProps> = props => {
     trigger.params = {attrName: selectedAttr, attrValue: selectedFeat?.specs[selectedAttr]}
     trigger.description = `按下 ${selectedFeat?.names[selectedAttr]}`
     trigger.execMode = window.EXECUTE_EDGE_MODE
-    console.log(trigger)
     props.onNext && props.onNext(trigger)
   }
 

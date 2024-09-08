@@ -27,7 +27,7 @@ const SceneForm: React.FunctionComponent<any> = props => {
       // @ts-ignore
       triggerRef.current.setTriggers(data.triggers)
       // @ts-ignore
-      actionRef.current.setActions(data.actions)
+      actionRef.current.setActions(data.actions || [])
       setLoading(false)
     }, reason => {
       setLoading(false)
