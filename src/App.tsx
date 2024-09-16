@@ -32,6 +32,7 @@ const items: MenuItem[] = [
   getItem('系统管理', 'nav_1', <MailOutlined/>, [
     getItem('系统设置', 'nav_1_1'),
     getItem('网络设置', 'nav_1_2'),
+    getItem('日志监控', 'nav_1_3'),
   ]),
   getItem('产品管理', 'nav_2', <MailOutlined/>, [
     getItem('产品', 'nav_2_1'),
@@ -49,6 +50,7 @@ const items: MenuItem[] = [
 const mapOfUrl: Map<string, string> = new Map([
   ['nav_1_1', '/system'],
   ['nav_1_2', '/network-setting'],
+  ['nav_1_3', '/log'],
   ['nav_2_1', '/product'],
   ['nav_2_2', '/category'],
   ['nav_2_3', '/space'],

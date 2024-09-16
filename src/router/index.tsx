@@ -5,7 +5,7 @@ import App from "../App";
 import Home from '@pages/home'
 import Error from '@pages/error'
 
-
+const Log: React.LazyExoticComponent<any> = lazy(() => import( '@pages/log'))
 const Category: React.LazyExoticComponent<any> = lazy(() => import( '@pages/category'))
 const SystemManagement: React.LazyExoticComponent<any> = lazy(() => import( 'pages/system'))
 const NetworkSetting: React.LazyExoticComponent<any> = lazy(() => import( '@pages/network'))
@@ -33,6 +33,7 @@ const router: RemixRouter = createBrowserRouter([
     children: [
       {path: '/home', element: <Home/>},
       {path: '/network-setting', element: <NetworkSetting/>},
+      {path: '/log', element: <Log/>},
       {path: '/category', element: <Category/>},
       {path: '/category/add', element: <CategoryForm/>},
       {path: '/category/edit/:categoryId', element: <CategoryForm/>},

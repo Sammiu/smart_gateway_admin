@@ -164,3 +164,15 @@ declare interface NetworkConf {
   addresses: Array<NetworkAddress>
   defGateways: Array<string>
 }
+
+declare interface LogModel {
+  id: number
+  category: number
+  type: string
+  userId: string
+  action: string
+  target: string
+  result: string
+  reason: string
+  createDateTime: string
+}
