@@ -6,6 +6,7 @@
       "@pages/*": ["./pages/*"],
       "@api/*": ["./api/*"],
       "@hooks/*": ["./hooks/*"],
+      "@img/*": ["./assets/img/*"],
       "@utils/*": ["./utils/*"],
       "@base/*": ["./*"]
     }

@@ -13,6 +13,7 @@
       "@api/*": ["./api/*"],
       "@utils/*": ["./utils/*"],
       "@hooks/*": ["./hooks/*"],
+      "@img/*": ["./assets/img/*"],
       "@base/*": ["./*"]
     },
     "allowJs": true,

@@ -8,6 +8,7 @@ import {
 } from '@api/scene'
 import {useNavigate} from 'react-router-dom'
 import {PlusOutlined} from '@ant-design/icons'
+import {SCENE_ICON_MAP} from '@utils/constants'
 
 const SceneManagement: React.FC<any> = () => {
   const navigate = useNavigate()
@@ -85,7 +86,9 @@ const SceneManagement: React.FC<any> = () => {
         <Table bordered dataSource={dataSource} pagination={false} loading={loading} rowKey={'id'}>
           <Table.Column dataIndex="id" key="id" title="ID" align="center"/>
           <Table.Column dataIndex="name" key="name" title="场景名称" align="center"/>
-          <Table.Column dataIndex="spaceName" key="spaceName" title="空间" align="center"/>
+          <Table.Column dataIndex="icon" key="icon" title="图标" align="center" render={(value, record, index) => (
+            <img width={28} height={28} src={SCENE_ICON_MAP[value]}/>
+          )}/>
           <Table.Column dataIndex="enable" key="enable" title="启用" align="center" render={(value, record, index) => (
             <Switch value={value} onChange={e => handleEnable(e, index)}/>
           )}/>

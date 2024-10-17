@@ -1,3 +1,15 @@
+import SceneDining from '@img/scene_dining.png'
+import SceneGarden from '@img/scene_garden.png'
+import SceneGoHome from '@img/scene_go_home.png'
+import SceneIllumination from '@img/scene_illumination.png'
+import SceneLeaveHome from '@img/scene_leave_home.png'
+import SceneMeeting from '@img/scene_meeting.png'
+import SceneMorningLight from '@img/scene_morning_light.png'
+import SceneMovie from '@img/scene_movie.png'
+import SceneOffWork from '@img/scene_off_work.png'
+import SceneSleep from '@img/scene_sleep.png'
+import SceneWork from '@img/scene_work.png'
+
 export const PROTOCOL_UNKNOWN: number = 0
 export const PROTOCOL_IR: number = 1
 export const PROTOCOL_RF: number = 2
@@ -25,6 +37,51 @@ export const CATEGORY_FAN: string = 'fan'
 export const PROTOCOLS: Option[] = [
   {text: mapOfProtocolName.get(PROTOCOL_IR), value: PROTOCOL_IR},
   {text: mapOfProtocolName.get(PROTOCOL_RF), value: PROTOCOL_RF},
+]
+
+interface IconOption extends Option {
+  img: string
+}
+export const SCENE_ICON_NAME_MAP: { [key: string]: string } = {
+  scene_dining: '就餐',
+  scene_garden: '花园',
+  scene_go_home: '回家',
+  scene_illumination: '照明',
+  scene_leave_home: '离家',
+  scene_meeting: '会议',
+  scene_morning_light: '晨曦',
+  scene_movie: '影院',
+  scene_off_work: '下班',
+  scene_sleep: '睡眠',
+  scene_work: '上班'
+}
+
+export const SCENE_ICON_MAP: { [key: string]: string } = {
+  scene_dining: SceneDining,
+  scene_garden: SceneGarden,
+  scene_go_home: SceneGoHome,
+  scene_illumination: SceneIllumination,
+  scene_leave_home: SceneLeaveHome,
+  scene_meeting: SceneMeeting,
+  scene_morning_light: SceneMorningLight,
+  scene_movie: SceneMovie,
+  scene_off_work: SceneOffWork,
+  scene_sleep: SceneSleep,
+  scene_work: SceneWork
+}
+
+export const SCENE_ICONS: IconOption[] = [
+  {text: '就餐', value: 'scene_dining', img: SceneDining},
+  {text: '花园', value: 'scene_garden', img: SceneGarden},
+  {text: '回家', value: 'scene_go_home', img: SceneGoHome},
+  {text: '照明', value: 'scene_illumination', img: SceneIllumination},
+  {text: '离家', value: 'scene_leave_home', img: SceneLeaveHome},
+  {text: '会议', value: 'scene_meeting', img: SceneMeeting},
+  {text: '晨曦', value: 'scene_morning_light', img: SceneMorningLight},
+  {text: '影院', value: 'scene_movie', img: SceneMovie},
+  {text: '下班', value: 'scene_off_work', img: SceneOffWork},
+  {text: '睡眠', value: 'scene_sleep', img: SceneSleep},
+  {text: '上班', value: 'scene_work', img: SceneWork},
 ]
 
 export const NODE_TYPES: Option[] = [

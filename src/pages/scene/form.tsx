@@ -1,11 +1,12 @@
 import React, {useState, useRef, useEffect} from 'react'
 import SceneAction from '@pages/scene/action'
 import SceneTrigger from '@pages/scene/trigger'
-import {Breadcrumb, Button, Col, Form, Input, message, Row, Spin} from 'antd'
+import {Breadcrumb, Button, Col, Flex, Form, Input, message, Row, Select, Space, Spin} from 'antd'
 import {LeftOutlined} from '@ant-design/icons'
 import {createScene, getSceneById, updateScene} from '@api/scene'
 import {NavigateFunction, useNavigate, useParams} from 'react-router-dom'
 import {isNotEmptyArray} from '@base/utils'
+import {SCENE_ICONS, SCENE_ICON_NAME_MAP} from '@utils/constants'
 
 const labelCol = {xs: 24, md: 4, lg: 4, xl: 3, xxl: 2}
 const wrapperCol = {xs: 24, md: 9, lg: 7, xl: 6, xxl: 4}
@@ -23,6 +24,7 @@ const SceneForm: React.FunctionComponent<any> = props => {
     getSceneById(id).then(res => {
       const data: SceneModel = res.data
       form.setFieldValue('name', data.name)
+      form.setFieldValue('icon', data.icon)
       form.setFieldValue('description', data.description)
       // @ts-ignore
       triggerRef.current.setTriggers(data.triggers)
@@ -95,6 +97,10 @@ const SceneForm: React.FunctionComponent<any> = props => {
     }
   }, [id]);
 
+  function renderLabel(props: any) {
+    return <span>{SCENE_ICON_NAME_MAP[props.value]}</span>
+  }
+
   return (
     <Spin spinning={loading}>
       <div>
@@ -121,6 +127,20 @@ const SceneForm: React.FunctionComponent<any> = props => {
             <Form.Item className="margin_top__30" label="场景名称" name="name"
                        rules={[{validator: validateName}]} required={true}>
               <Input autoComplete="off"/>
+            </Form.Item>
+            <Form.Item className="margin_top__30" label="图标" name="icon">
+              <Select
+                style={{width: '100%'}}
+                placeholder="请选择图标"
+                options={SCENE_ICONS}
+                labelRender={renderLabel}
+                optionRender={(option) => (
+                  <Flex align="center">
+                    <img width={28} height={28} src={option.data.img} alt=""/>
+                    <span style={{flex: 1, paddingLeft: 20}}>{option.data.text}</span>
+                  </Flex>
+                )}
+              />
             </Form.Item>
             <Form.Item className="margin_top__30" label="描述" name="description">
               <Input.TextArea autoComplete="off" rows={2}/>

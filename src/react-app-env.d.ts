@@ -126,6 +126,7 @@ declare interface SceneModel {
   spaceId: number
   spaceName: string
   name: string
+  icon: string
   enable: boolean
   actions: Array<Partial<ActionModel>>
   triggers: Array<Partial<TriggerModel>>

@@ -94,7 +94,7 @@ const Log: React.FunctionComponent = props => {
           <Table.Column dataIndex="id" key="id" title="ID" align="center"/>
           <Table.Column dataIndex="category" key="category" title="类型" align="center"
                         render={(_, record: LogModel) => (
-                          <span>{record.category === 1 ? '操作日志' : '系统日志'}</span>
+                          <span>{record.category === 0 ? '操作日志' : '系统日志'}</span>
                         )}/>
           <Table.Column dataIndex="type" key="type" title="级别" align="center"/>
           <Table.Column dataIndex="action" key="action" title="动作" align="center"/>
