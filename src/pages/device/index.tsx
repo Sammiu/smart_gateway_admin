@@ -6,7 +6,6 @@ import {useNavigate} from 'react-router-dom'
 
 const SpaceManagement: React.FC<any> = () => {
   const navigate = useNavigate()
-  const [messageApi] = message.useMessage()
   const [dataSource, setDataSource] = useState<DeviceModel[]>()
   const [loading, setLoading] = useState<boolean>(true)
 
@@ -30,9 +29,9 @@ const SpaceManagement: React.FC<any> = () => {
     setLoading(true)
     deleteDevice(item.id).then(res => {
       loadDevices()
-      messageApi.open({type: 'success', content: '删除成功', style: {marginTop: '20vh'}});
     }, reason => {
       setLoading(false)
+      message.error({content: '删除失败', style: {marginTop: '20vh'}});
     })
   }
 

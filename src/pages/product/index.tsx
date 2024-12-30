@@ -7,7 +7,6 @@ import ProductForm from './form'
 
 export default function ProductManagement(props: any): React.ReactElement {
 
-  const [messageApi] = message.useMessage();
   const navigate: NavigateFunction = useNavigate()
   const [add, setAdd] = useState<boolean>(false)
   const [open, setOpen] = useState<boolean>(false)
@@ -51,9 +50,10 @@ export default function ProductManagement(props: any): React.ReactElement {
     setLoading(true)
     deleteProduct(item.id).then(res => {
       loadProducts()
-      messageApi.open({type: 'success', content: '删除成功', style: {marginTop: '20vh'}});
+      setLoading(false)
     }, reason => {
       setLoading(false)
+      message.error({content: '删除失败', style: {marginTop: '20vh'}});
     })
   }
 

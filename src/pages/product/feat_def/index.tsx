@@ -8,7 +8,6 @@ import {useParams} from 'react-router-dom'
 const FeatureDefinition: React.FC<any> = props => {
 
   const {productId} = useParams()
-  const [messageApi] = message.useMessage();
   const [dataSource, setDataSource] = useState<ProductModel[]>()
   const [loading, setLoading] = useState<boolean>(false)
   const [add, setAdd] = useState<boolean>(false)
@@ -41,10 +40,9 @@ const FeatureDefinition: React.FC<any> = props => {
     setLoading(true)
     deleteFeature(item.id).then(res => {
       loadFeats()
-      messageApi.open({type: 'success', content: '删除成功', style: {marginTop: '20vh'}});
     }, reason => {
       setLoading(false)
-      messageApi.open({type: 'error', content: '删除失败', style: {marginTop: '20vh'}});
+      message.error({content: '删除失败', style: {marginTop: '20vh'}});
     })
   }
 

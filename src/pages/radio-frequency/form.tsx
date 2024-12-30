@@ -18,7 +18,6 @@ const RadioFrequencyForm: React.FunctionComponent<any> = props => {
   const {id, name}: any = useParams()
   const [form] = Form.useForm()
   const navigate: NavigateFunction = useNavigate()
-  const [messageApi] = message.useMessage()
   const [loading, setLoading] = useState<boolean>(true)
   const [saving, setSaving] = useState<boolean>(false)
   const [buttons] = useState<any[]>()
@@ -43,7 +42,7 @@ const RadioFrequencyForm: React.FunctionComponent<any> = props => {
       navigate(-1)
     }, reason => {
       setSaving(false)
-      messageApi.open({type: 'error', content: '网络异常', style: {marginTop: '20vh'}});
+      message.error({content: '网络异常', style: {marginTop: '20vh'}});
     })
   }
 

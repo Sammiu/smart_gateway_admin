@@ -19,7 +19,6 @@ const ViewInfraredCommand: React.FC<Props> = props => {
 
   const navigate = useNavigate()
   const {id} = useParams()
-  const [messageApi] = message.useMessage()
   const [dataSource, setDataSource] = useState<ProductModel[]>()
   const [device,setDevice] = useState<DeviceModel>()
   const [loading, setLoading] = useState<boolean>(true)
@@ -31,16 +30,16 @@ const ViewInfraredCommand: React.FC<Props> = props => {
       setLoading(false)
     }, reason => {
       setLoading(false)
-      messageApi.open({type: 'error', content: reason.message, style: {marginTop: '20vh'}});
+      message.error({content: reason.message, style: {marginTop: '20vh'}});
     })
   }
 
   function handleDebug({command}: any): void {
     const params = {mac: device?.mac, command}
     debugCommand(params).then(res => {
-      messageApi.open({type: 'success', content: '调试成功', style: {marginTop: '20vh'}})
+      message.success({content: '调试成功', style: {marginTop: '20vh'}})
     }, reason => {
-      messageApi.open({type: 'error', content: '调试失败', style: {marginTop: '20vh'}})
+      message.error({content: '调试失败', style: {marginTop: '20vh'}})
     })
   }
 
@@ -48,10 +47,10 @@ const ViewInfraredCommand: React.FC<Props> = props => {
     setLoading(true)
     deleteInfrared(item.id).then(res => {
       loadInfraredData()
-      messageApi.open({type: 'success', content: '删除成功', style: {marginTop: '20vh'}});
+      message.success({content: '删除成功', style: {marginTop: '20vh'}});
     }, reason => {
       setLoading(false)
-      messageApi.open({type: 'error', content: '删除失败', style: {marginTop: '20vh'}});
+      message.error({content: '删除失败', style: {marginTop: '20vh'}});
     })
   }
 
@@ -81,9 +80,9 @@ const ViewInfraredCommand: React.FC<Props> = props => {
       setLoading(false)
     }, reason => {
       setLoading(false)
-      messageApi.open({type: 'error', content: reason.message, style: {marginTop: '20vh'}});
+      message.error({content: reason.message, style: {marginTop: '20vh'}});
     })
-  }, [id, messageApi])
+  }, [id])
 
   return (
     <div className='padding-10'>

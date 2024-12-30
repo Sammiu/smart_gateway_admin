@@ -7,7 +7,6 @@ import {isNotEmptyArray, isNullOrEmptyArray} from '@base/utils'
 
 const SpaceManagement: React.FC<any> = () => {
 
-  const [messageApi] = message.useMessage()
   const [add, setAdd] = useState<boolean>(false)
   const [open, setOpen] = useState<boolean>(false)
   const [dataSource, setDataSource] = useState<SpaceModel[]>()
@@ -82,9 +81,9 @@ const SpaceManagement: React.FC<any> = () => {
     setLoading(true)
     deleteSpace(item.id).then(res => {
       loadSpaces()
-      messageApi.open({type: 'success', content: '删除成功', style: {marginTop: '20vh'}});
     }, reason => {
       setLoading(false)
+      message.error({content: '删除失败', style: {marginTop: '20vh'}});
     })
   }
 

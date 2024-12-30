@@ -16,7 +16,6 @@ const wrapperCol = {xs: 24, md: 4, lg: 4, xl: 6, xxl: 4}
 const DeviceForm: React.FC<any> = props => {
   const {id}: any = useParams()
   const [form] = Form.useForm()
-  const [messageApi] = message.useMessage()
   const navigate = useNavigate()
   const [initialValues, setInitialValues] = useState<Record<string, any>>()
   const [basicData, setBasicData] = useState<BasicData>(null)
@@ -39,7 +38,7 @@ const DeviceForm: React.FC<any> = props => {
         setInitialValues(resArr[2].data)
       }
     }, reason => {
-      messageApi.open({type: 'error', content: '网络异常', style: {marginTop: '20vh'}});
+      message.error({content: '网络异常', style: {marginTop: '20vh'}});
     }).finally(() => setLoading(false))
   }
 
@@ -62,7 +61,7 @@ const DeviceForm: React.FC<any> = props => {
   function onSaveCallback(promise: Promise<ApiResponse>, content: string) {
     promise.then(res => {
       onClickBack()
-      messageApi.open({type: 'success', content, style: {marginTop: '20vh'}});
+      message.success({content, style: {marginTop: '20vh'}});
     }).finally(() => {
       setSaving(false)
     })
@@ -84,7 +83,7 @@ const DeviceForm: React.FC<any> = props => {
     return Promise.resolve()
   }
 
-  useEffect(loadBasicData, [id, messageApi])
+  useEffect(loadBasicData, [id])
 
   useEffect(() => {
     form.resetFields()

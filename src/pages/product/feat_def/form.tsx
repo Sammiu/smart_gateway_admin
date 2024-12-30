@@ -33,9 +33,13 @@ const FeatureDefForm: React.FunctionComponent<FeatureDefFormProps> = props => {
     rwFlag: 'read_write'
   })
   const [loading, setLoading] = React.useState<boolean>(false)
-  const [spinning, setSpinning] = useState<boolean>(!props.isAdd)
+  const [spinning, setSpinning] = useState<boolean>(true)
 
   function handleOk(): void {
+    if (spinning) {
+      return
+    }
+
     form.validateFields().then((values) => {
       setLoading(true)
       props.isAdd ? submitCreate(values) : submitUpdate(values)
@@ -96,9 +100,10 @@ const FeatureDefForm: React.FunctionComponent<FeatureDefFormProps> = props => {
   }
 
   useEffect(() => {
-    if (!props.isAdd) {
+    if (props.id) {
+      setSpinning(true)
       getFeatureById(props.id).then(res => {
-        const item = res.data
+        const item = res.data || {}
         form.setFieldValue('name', item.name)
         form.setFieldValue('identifier', item.identifier)
         form.setFieldValue('dataType', item.dataType)
@@ -110,7 +115,7 @@ const FeatureDefForm: React.FunctionComponent<FeatureDefFormProps> = props => {
         setSpinning(false)
       }, () => {
         setSpinning(false)
-      })
+      }).catch(e => console.error(e))
     }
   }, [form, props.id, props.isAdd])
 

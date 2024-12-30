@@ -7,7 +7,6 @@ import styles from './form.module.less'
 
 export default function Category(props: any): React.ReactElement {
 
-  const [messageApi] = message.useMessage();
   const navigate: NavigateFunction = useNavigate()
   const [dataSource, setDataSource] = useState<CategoryModel[]>()
   const [loading, setLoading] = useState<boolean>(true)
@@ -35,9 +34,9 @@ export default function Category(props: any): React.ReactElement {
     setLoading(true)
     deleteCategory(item.id).then(res => {
       loadCategories()
-      messageApi.open({type: 'success', content: '删除成功', style: {marginTop: '20vh'}});
     }, reason => {
       setLoading(false)
+      message.error({content: '删除成功', style: {marginTop: '20vh'}});
     })
   }
 

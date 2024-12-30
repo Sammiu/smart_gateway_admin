@@ -36,7 +36,6 @@ const TvCmdForm: React.FunctionComponent<{}> = props => {
   const [attr, setProductId] = useCtlAttribute()
   const navigate = useNavigate()
   const [form] = Form.useForm()
-  const [messageApi] = message.useMessage()
   const [learning, setLearning] = useState<boolean>(false)
   const [loading, setLoading] = useState<boolean>(true)
   const [commands, setCommands] = useState<any[]>([])
@@ -93,20 +92,20 @@ const TvCmdForm: React.FunctionComponent<{}> = props => {
     setLoading(true)
     batchAddCommand(commands).then(res => {
       setLoading(false)
-      messageApi.open({type: 'success', content: '保存成功', style: {marginTop: '20vh'}});
+      message.success({content: '保存成功', style: {marginTop: '20vh'}});
       onClickBack()
     }, reason => {
       setLoading(false)
-      messageApi.open({type: 'error', content: reason.message || '保存失败', style: {marginTop: '20vh'}});
+      message.error({content: reason.message || '保存失败', style: {marginTop: '20vh'}});
     })
   }
 
   function handleDebug({command}: any): void {
     const params = {mac: device.mac, command}
     debugCommand(params).then(res => {
-      messageApi.open({type: 'success', content: '调试成功', style: {marginTop: '20vh'}})
+      message.success({content: '调试成功', style: {marginTop: '20vh'}})
     }, reason => {
-      messageApi.open({type: 'error', content: '调试失败', style: {marginTop: '20vh'}})
+      message.error({content: '调试失败', style: {marginTop: '20vh'}})
     })
   }
 
